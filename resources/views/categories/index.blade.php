@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ app()->getLocale() == 'bn' ? 'ক্যাটাগরি ম্যানেজমেন্ট' : 'Category Management' }}</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="bg-gray-100 text-gray-800 font-sans">
 
@@ -131,11 +132,10 @@
                                             class="text-blue-600 hover:text-blue-800 font-medium mr-3">
                                         {{ app()->getLocale() == 'bn' ? 'এডিট' : 'Edit' }}
                                     </button>
-                                    <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline"
-                                          onsubmit="return confirm('{{ app()->getLocale() == 'bn' ? 'আপনি কি নিশ্চিতভাবে এই ক্যাটাগরিটি ডিলিট করতে চান?' : 'Are you sure you want to delete this category?' }}');">
+                                    <form action="{{ route('categories.destroy', $category) }}" method="POST" class="inline delete-form">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-800 font-medium">
+                                        <button type="button" onclick="confirmDelete(this)" class="text-red-600 hover:text-red-800 font-medium">
                                             {{ app()->getLocale() == 'bn' ? 'ডিলিট' : 'Delete' }}
                                         </button>
                                     </form>
@@ -214,7 +214,28 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+
+        function confirmDelete(button) {
+            const isBn = "{{ app()->getLocale() }}" === "bn";
+            Swal.fire({
+                title: isBn ? 'আপনি কি নিশ্চিত?' : 'Are you sure?',
+                text: isBn ? 'এই ক্যাটাগরিটি স্থায়ীভাবে ডিলিট হয়ে যাবে!' : 'This category will be permanently deleted!',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#e11d48',
+                cancelButtonColor: '#64748b',
+                confirmButtonText: isBn ? 'হ্যাঁ, ডিলিট করুন!' : 'Yes, delete it!',
+                cancelButtonText: isBn ? 'বাতিল' : 'Cancel',
+                background: '#ffffff',
+                borderRadius: '1rem'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    button.closest('form').submit();
+                }
+            });
+        }
     </script>
 
 </body>
 </html>
+
