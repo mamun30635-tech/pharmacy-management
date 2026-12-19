@@ -6,5 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class SaleItem extends Model
 {
-    //
+    protected $fillable = [
+        'sale_id',
+        'medicine_id',
+        'qty',
+        'unit_price',
+        'total_price',
+    ];
+
+    public function sale()
+    {
+        return $this->belongsTo(Sale::class);
+    }
+
+    public function medicine()
+    {
+        return $this->belongsTo(Medicine::class);
+    }
 }
