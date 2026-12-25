@@ -15,6 +15,14 @@
       "added_in_last_step": 0,
       "skipped_duplicates": 25,
       "remaining_in_batch": 0
+    },
+    "C-03": {
+      "name": "Incepta Pharmaceuticals Ltd.",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -67,6 +75,31 @@
     "C-02|b-complex-bx|vitamin b complex|bx-bc-01",
     "C-02|calcium-d-bx|calcium carbonate + vitamin d3|bx-cd-01",
     "C-02|albendazole-bx 400mg|albendazole|bx-ab-400",
-    "C-02|zinc-bx 20mg|zinc sulfate|bx-zn-20"
+    "C-02|zinc-bx 20mg|zinc sulfate|bx-zn-20",
+    "C-03|pantonix 20mg (in)|pantoprazole|in-pt-20",
+    "C-03|pantonix 40mg (in)|pantoprazole|in-pt-40",
+    "C-03|pantonix 40mg iv|pantoprazole|in-pt-iv",
+    "C-03|osartil 50mg|losartan potassium|in-os-50",
+    "C-03|osartil plus 50/12.5|losartan + hydrochlorothiazide|in-osp-50",
+    "C-03|rorel 10mg (in)|rosuvastatin|in-rr-10",
+    "C-03|rorel 20mg|rosuvastatin|in-rr-20",
+    "C-03|azithrocin 500mg|azithromycin|in-az-500",
+    "C-03|amodis 400mg|metronidazole|in-am-400",
+    "C-03|amodis suspension 60ml|metronidazole|in-am-syp",
+    "C-03|cefim-3 200mg|cefixime|in-cf-200",
+    "C-03|cefim-3 400mg|cefixime|in-cf-400",
+    "C-03|fast 500mg|paracetamol|in-fs-500",
+    "C-03|fast xr 665mg|paracetamol|in-fs-665",
+    "C-03|monocast 10mg|montelukast|in-mc-10",
+    "C-03|monocast 5mg chewable|montelukast|in-mc-5",
+    "C-03|fexofast 120mg|fexofenadine hydrochloride|in-ff-120",
+    "C-03|fexofast 180mg|fexofenadine hydrochloride|in-ff-180",
+    "C-03|esoral 20mg|esomeprazole|in-es-20",
+    "C-03|esoral 40mg|esomeprazole|in-es-40",
+    "C-03|omidon 10mg|domperidone|in-om-10",
+    "C-03|rivotril-eq clopaz 0.5mg|clonazepam|in-cz-05",
+    "C-03|clopid 75mg (in)|clopidogrel|in-cl-75",
+    "C-03|calci-d|calcium carbonate + vitamin d3|in-cd-01",
+    "C-03|riconia|multivitamin + multiminerals|in-rc-01"
   ]
 }
