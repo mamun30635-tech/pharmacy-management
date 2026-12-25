@@ -68,15 +68,17 @@ Route::get("/pos/search-party", function (\Illuminate\Http\Request $request) {
 Route::get("/pos/search-medicine", function (\Illuminate\Http\Request $request) {
     $q = trim($request->get("q", ""));
     if ($q === "") return response()->json([]);
-    $meds = \App\Models\Medicine::where("name", "like", "%$q%")
-        ->orWhere("generic_name", "like", "%$q%")
-        ->orWhere("batch_no", "like", "%$q%")
-        ->limit(15)->get()
-        ->map(fn($m) => [
-            "id" => $m->id,
-            "name" => $m->name,
-            "price" => $m->selling_price ?? $m->price ?? 0,
-            "stock" => $m->stock ?? $m->quantity ?? 0,
-        ]);
-    return response()->json($meds);
+    $cols = \Illuminate\Support\Facades\Schema::getColumnListing("medicines");
+    $query = \App\Models\Medicine::query();
+    $query->where(function ($sub) use ($q, $cols) {
+        if (in_array("name", $cols)) $sub->orWhere("name", "like", "%$q%");
+        if (in_array("generic_name", $cols)) $sub->orWhere("generic_name", "like", "%$q%");
+        if (in_array("batch_no", $cols)) $sub->orWhere("batch_no", "like", "%$q%");
+    });
+    return response()->json($query->limit(15)->get()->map(fn($m) => [
+        "id" => $m->id,
+        "name" => $m->name ?? "Medicine #".$m->id,
+        "price" => (float) ($m->selling_price ?? $m->sale_price ?? $m->price ?? 0),
+        "stock" => (int) ($m->stock ?? $m->quantity ?? 0),
+    ]));
 })->name("pos.search_medicine");

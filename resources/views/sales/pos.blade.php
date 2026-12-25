@@ -466,4 +466,60 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+
+<script id="posCartHelper">
+document.addEventListener("DOMContentLoaded", function () {
+    const medInput = document.querySelector('input[placeholder*="Napa"], input[placeholder*="medicine"], input[placeholder*="ওষুধ"], input[type="search"]');
+    if (!medInput) return;
+
+    let cart = [];
+    const tbody = document.querySelector("table tbody");
+
+    function renderCart() {
+        if (!tbody) return;
+        if (cart.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-gray-500">কোনো ফলাফল পাওয়া যায়নি</td></tr>';
+        } else {
+            tbody.innerHTML = cart.map((item, i) => `
+                <tr class="border-b">
+                    <td class="px-4 py-3 font-semibold">${item.name}</td>
+                    <td class="px-4 py-3">
+                        <input type="number" min="1" value="${item.qty}" data-idx="${i}" class="pos-qty border rounded px-2 py-1 w-20 text-center">
+                    </td>
+                    <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
+                    <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
+                </tr>
+            `).join("");
+        }
+        const subtotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
+        const vat = subtotal * 0.05;
+        const total = subtotal + vat;
+        document.querySelectorAll("div, span, td").forEach(el => {
+            if (el.children.length === 0 && el.textContent.trim() === "0.00") {
+                // leave safe fallback
+            }
+        });
+    }
+
+    document.addEventListener("click", function (e) {
+        const row = e.target.closest("[data-name]");
+        if (!row || !row.closest("div.shadow-lg")) return;
+        const name = row.dataset.name;
+        const priceText = row.querySelector(".font-mono")?.textContent || "0";
+        const price = parseFloat(priceText.replace(/[^0-9.]/g, "")) || 0;
+        const existing = cart.find(c => c.name === name);
+        if (existing) existing.qty += 1;
+        else cart.push({ name, price, qty: 1 });
+        renderCart();
+    });
+
+    document.addEventListener("input", function (e) {
+        if (!e.target.classList.contains("pos-qty")) return;
+        const idx = parseInt(e.target.dataset.idx, 10);
+        cart[idx].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+        renderCart();
+    });
+});
+</script>
+
 @endsection
