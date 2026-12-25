@@ -847,3 +847,90 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("load", syncAllTotals);
 })();
 </script>
+
+
+<style id="posTableAlignFix">
+  #posCartTable, table.pos-items-table, table {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+  }
+  table th, table td {
+    box-sizing: border-box;
+    vertical-align: middle;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  table th:nth-child(1), table td:nth-child(1) { width: 38%; text-align: left; }
+  table th:nth-child(2), table td:nth-child(2) { width: 20%; text-align: center; }
+  table th:nth-child(3), table td:nth-child(3) { width: 21%; text-align: right; font-variant-numeric: tabular-nums; }
+  table th:nth-child(4), table td:nth-child(4) { width: 21%; text-align: right; font-variant-numeric: tabular-nums; }
+  table td:nth-child(2) input[type="number"] {
+    width: 64px;
+    margin: 0 auto;
+    display: block;
+    text-align: center;
+  }
+</style>
+
+<script id="posTableAlignFix">
+(function () {
+  function num(v) {
+    const n = parseFloat(String(v || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }
+  function alignAndFill() {
+    document.querySelectorAll("table").forEach((tbl) => {
+      const ths = Array.from(tbl.querySelectorAll("thead th"));
+      if (ths.length < 4) return;
+      const labels = ths.map((t) => (t.textContent || "").trim().toLowerCase());
+      if (!labels.some((x) => x.includes("qty") || x.includes("price") || x.includes("total"))) return;
+
+      tbl.style.tableLayout = "fixed";
+      tbl.style.width = "100%";
+
+      tbl.querySelectorAll("tbody tr").forEach((tr) => {
+        const qtyInput = tr.querySelector('input[type="number"]');
+        if (!qtyInput) return;
+
+        // 4টি কলামের বাইরে extra/orphan text বা td থাকলে ঠিক করা
+        const tds = Array.from(tr.children).filter((el) => el.tagName === "TD");
+        if (tds.length > 4) {
+          for (let i = 4; i < tds.length; i++) tds[i].remove();
+        }
+        while (tr.querySelectorAll("td").length < 4) {
+          const td = document.createElement("td");
+          tr.appendChild(td);
+        }
+
+        const c = Array.from(tr.children).filter((el) => el.tagName === "TD");
+        const qty = qtyInput.value.trim() === "" ? 0 : Math.max(0, num(qtyInput.value));
+
+        // দাম কোথায় আছে তা খুঁজে বের করা (c[2] বা c[1]-এর পরের সংখ্যা)
+        let price = num(c[2].textContent);
+        if (price === 0 && c[3] && num(c[3].textContent) > 0 && !c[3].textContent.includes("৳")) {
+          price = num(c[3].textContent);
+        }
+        if (price === 0) {
+          const m = (tr.textContent || "").match(/৳s*([0-9]+(?:.[0-9]+)?)/);
+          if (m) price = num(m[1]);
+        }
+
+        const lineTotal = qty * price;
+        c[0].style.textAlign = "left";
+        c[1].style.textAlign = "center";
+        c[2].style.textAlign = "right";
+        c[3].style.textAlign = "right";
+
+        c[2].textContent = "৳" + price.toFixed(2);
+        c[3].textContent = "৳" + lineTotal.toFixed(2);
+      });
+    });
+  }
+
+  document.addEventListener("input", () => setTimeout(alignAndFill, 0), true);
+  document.addEventListener("focusout", () => setTimeout(alignAndFill, 0), true);
+  window.addEventListener("load", alignAndFill);
+  new MutationObserver(alignAndFill).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
