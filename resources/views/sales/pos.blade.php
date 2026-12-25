@@ -386,138 +386,106 @@
 </script>
 @endpush
 
+
+
+
+
+
+
 <script id="posLiveSearchInit">
 document.addEventListener("DOMContentLoaded", function () {
-    // Live Customer / Patient Phone & Name Search
-    const partyInput = document.querySelector('input[placeholder*="customer"], input[placeholder*="patient"], input[placeholder*="কাস্টমার"], input[placeholder*="রোগী"]');
-    if (partyInput) {
-        let partyBox = document.createElement("div");
-        partyBox.className = "bg-white border border-gray-300 rounded shadow-lg mt-1 max-h-56 overflow-y-auto hidden z-50";
-        partyBox.style.position = "absolute";
-        partyBox.style.width = partyInput.offsetWidth ? partyInput.offsetWidth + "px" : "100%";
-        partyInput.parentNode.style.position = "relative";
-        partyInput.parentNode.appendChild(partyBox);
+    const inputs = Array.from(document.querySelectorAll("input"));
+    const medInput = inputs.find(el => {
+        const p = (el.placeholder || "").toLowerCase();
+        return p.includes("napa") || p.includes("medicine") || p.includes("ওষুধ") || p.includes("পণ্য") || p.includes("search medicine");
+    }) || inputs.find(el => (el.type === "search") || !(el.placeholder || "").toLowerCase().includes("customer"));
 
-        partyInput.addEventListener("input", function () {
-            const q = this.value.trim();
-            if (q.length < 1) { partyBox.classList.add("hidden"); return; }
-            fetch("/pos/search-party?q=" + encodeURIComponent(q))
-                .then(r => r.json())
-                .then(items => {
-                    if (!items.length) {
-                        partyBox.innerHTML = '<div class="px-3 py-2 text-sm text-gray-600">No result found / কোনো ফলাফল পাওয়া যায়নি</div>';
-                    } else {
-                        partyBox.innerHTML = items.map(it =>
-                            `<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b text-sm" data-name="${it.name}" data-phone="${it.phone || ""}" data-type="${it.type}" data-id="${it.id}">
-                                <strong>${it.name}</strong> <span class="text-gray-600 font-mono">${it.phone || ""}</span>
-                                <span class="text-xs ml-1 px-1.5 py-0.5 rounded bg-gray-200">${it.type === "patient" ? "রোগী/Patient" : "কাস্টমার/Customer"}</span>
-                            </div>`
-                        ).join("");
-                    }
-                    partyBox.classList.remove("hidden");
-                }).catch(() => {});
-        });
-
-        partyBox.addEventListener("click", function (e) {
-            const row = e.target.closest("[data-id]");
-            if (!row) return;
-            partyInput.value = row.dataset.name + (row.dataset.phone ? " (" + row.dataset.phone + ")" : "");
-            partyBox.classList.add("hidden");
-        });
-    }
-
-    // Live Medicine / Product Search
-    const medInput = document.querySelector('input[placeholder*="Napa"], input[placeholder*="medicine"], input[placeholder*="ওষুধ"], input[type="search"]');
-    if (medInput) {
-        let medBox = document.createElement("div");
-        medBox.className = "bg-white border border-gray-300 rounded shadow-lg mt-1 max-h-56 overflow-y-auto hidden z-50";
-        medBox.style.position = "absolute";
-        medBox.style.width = "100%";
-        medInput.parentNode.style.position = "relative";
-        medInput.parentNode.appendChild(medBox);
-
-        medInput.addEventListener("input", function () {
-            const q = this.value.trim();
-            if (q.length < 1) { medBox.classList.add("hidden"); return; }
-            fetch("/pos/search-medicine?q=" + encodeURIComponent(q))
-                .then(r => r.json())
-                .then(items => {
-                    if (!items.length) {
-                        medBox.innerHTML = '<div class="px-3 py-2 text-sm text-gray-600">No medicine found / কোনো ওষুধ পাওয়া যায়নি</div>';
-                    } else {
-                        medBox.innerHTML = items.map(it =>
-                            `<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b text-sm flex justify-between" data-name="${it.name}">
-                                <span><strong>${it.name}</strong> (Stock: ${it.stock})</span>
-                                <span class="font-mono font-bold">৳${Number(it.price).toFixed(2)}</span>
-                            </div>`
-                        ).join("");
-                    }
-                    medBox.classList.remove("hidden");
-                }).catch(() => {});
-        });
-
-        medBox.addEventListener("click", function (e) {
-            const row = e.target.closest("[data-name]");
-            if (!row) return;
-            medInput.value = row.dataset.name;
-            medBox.classList.add("hidden");
-        });
-    }
-});
-</script>
-
-
-<script id="posCartHelper">
-document.addEventListener("DOMContentLoaded", function () {
-    const medInput = document.querySelector('input[placeholder*="Napa"], input[placeholder*="medicine"], input[placeholder*="ওষুধ"], input[type="search"]');
     if (!medInput) return;
+
+    const medWrap = document.createElement("div");
+    medWrap.className = "relative w-full";
+    medInput.parentNode.insertBefore(medWrap, medInput);
+    medWrap.appendChild(medInput);
+
+    const medBox = document.createElement("div");
+    medBox.id = "posMedDropdown";
+    medBox.className = "hidden absolute left-0 right-0 top-full mt-1 bg-white border border-gray-300 rounded shadow-xl max-h-64 overflow-y-auto z-50 text-black";
+    medWrap.appendChild(medBox);
 
     let cart = [];
     const tbody = document.querySelector("table tbody");
 
     function renderCart() {
         if (!tbody) return;
-        if (cart.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-gray-500">কোনো ফলাফল পাওয়া যায়নি</td></tr>';
-        } else {
-            tbody.innerHTML = cart.map((item, i) => `
-                <tr class="border-b">
-                    <td class="px-4 py-3 font-semibold">${item.name}</td>
-                    <td class="px-4 py-3">
-                        <input type="number" min="1" value="${item.qty}" data-idx="${i}" class="pos-qty border rounded px-2 py-1 w-20 text-center">
-                    </td>
-                    <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
-                    <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
-                </tr>
-            `).join("");
+        if (!cart.length) {
+            tbody.innerHTML = "<tr><td colspan=\"4\" class=\"text-center py-6 text-gray-500\">কোনো ফলাফল পাওয়া যায়নি</td></tr>";
+            return;
         }
-        const subtotal = cart.reduce((s, it) => s + it.price * it.qty, 0);
-        const vat = subtotal * 0.05;
-        const total = subtotal + vat;
-        document.querySelectorAll("div, span, td").forEach(el => {
-            if (el.children.length === 0 && el.textContent.trim() === "0.00") {
-                // leave safe fallback
-            }
-        });
+        tbody.innerHTML = cart.map((item, idx) => `
+            <tr class="border-b">
+                <td class="px-4 py-3 font-semibold">${item.name}</td>
+                <td class="px-4 py-3">
+                    <input type="number" min="1" value="${item.qty}" data-cart-idx="${idx}" class="pos-qty border rounded px-2 py-1 w-20 text-center">
+                </td>
+                <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
+                <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
+            </tr>
+        `).join("");
     }
 
-    document.addEventListener("click", function (e) {
-        const row = e.target.closest("[data-name]");
-        if (!row || !row.closest("div.shadow-lg")) return;
-        const name = row.dataset.name;
-        const priceText = row.querySelector(".font-mono")?.textContent || "0";
-        const price = parseFloat(priceText.replace(/[^0-9.]/g, "")) || 0;
-        const existing = cart.find(c => c.name === name);
-        if (existing) existing.qty += 1;
+    let timer = null;
+    function runMedSearch() {
+        const q = medInput.value.trim();
+        if (!q) { medBox.classList.add("hidden"); return; }
+        fetch("/pos/search-medicine?q=" + encodeURIComponent(q), { headers: { "X-Requested-With": "XMLHttpRequest" } })
+            .then(r => r.json())
+            .then(items => {
+                if (!Array.isArray(items) || !items.length) {
+                    medBox.innerHTML = "<div class=\"px-3 py-2 text-sm text-gray-600\">কোনো ওষুধ পাওয়া যায়নি / No medicine found</div>";
+                } else {
+                    medBox.innerHTML = items.map(it => `
+                        <button type="button" class="w-full text-left px-3 py-2.5 hover:bg-blue-50 border-b flex items-center justify-between text-sm pos-med-item"
+                                data-id="${it.id}" data-name="${String(it.name).replace(/"/g, "&quot;")}" data-price="${Number(it.price || 0)}">
+                            <span><strong>${it.name}</strong> <span class="text-xs text-gray-600">(Stock: ${it.stock ?? 0})</span></span>
+                            <span class="font-mono font-bold text-blue-700">৳${Number(it.price || 0).toFixed(2)}</span>
+                        </button>
+                    `).join("");
+                }
+                medBox.classList.remove("hidden");
+            })
+            .catch(() => {
+                medBox.innerHTML = "<div class=\"px-3 py-2 text-sm text-red-600\">Search failed</div>";
+                medBox.classList.remove("hidden");
+            });
+    }
+
+    medInput.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(runMedSearch, 180); });
+    medInput.addEventListener("focus", () => { if (medInput.value.trim()) runMedSearch(); });
+
+    medBox.addEventListener("click", function (e) {
+        const btn = e.target.closest(".pos-med-item");
+        if (!btn) return;
+        const name = btn.dataset.name;
+        const price = parseFloat(btn.dataset.price) || 0;
+        const found = cart.find(c => c.name === name);
+        if (found) found.qty += 1;
         else cart.push({ name, price, qty: 1 });
         renderCart();
+        medBox.classList.add("hidden");
+        medInput.value = "";
     });
 
     document.addEventListener("input", function (e) {
         if (!e.target.classList.contains("pos-qty")) return;
-        const idx = parseInt(e.target.dataset.idx, 10);
-        cart[idx].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
-        renderCart();
+        const idx = parseInt(e.target.dataset.cartIdx, 10);
+        if (cart[idx]) {
+            cart[idx].qty = Math.max(1, parseInt(e.target.value, 10) || 1);
+            renderCart();
+        }
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!medWrap.contains(e.target)) medBox.classList.add("hidden");
     });
 });
 </script>
