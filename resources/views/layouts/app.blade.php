@@ -17,10 +17,6 @@
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
             background-color: #f3f4f6;
         }
-        .sidebar-link-active {
-            background-color: #1e40af;
-            color: white;
-        }
         /* High Contrast & Large Text for Pharmacy Environment */
         .btn-primary {
             background-color: #1d4ed8;
@@ -28,79 +24,83 @@
             font-size: 1.1rem;
         }
         .text-pharmacy-dark { color: #111827; }
-        .bg-pharmacy-sidebar { background-color: #0f172a; }
     </style>
 </head>
 <body class="antialiased">
-    <div class="min-h-screen flex">
-        <!-- Sidebar -->
-        <nav class="w-64 bg-pharmacy-sidebar text-white hidden md:block">
-            <div class="p-6">
-                <h1 class="text-2xl font-bold tracking-wider text-blue-400">PHARMA <span class="text-white">PRO</span></h1>
+    <div class="min-h-screen flex flex-col">
+        <!-- Top Navigation Bar -->
+        <header class="bg-white shadow-sm sticky top-0 z-50">
+            <!-- Upper Header: Logo, Language & User -->
+            <div class="border-b">
+                <div class="flex justify-between items-center h-16 px-4 md:px-8">
+                    <div class="flex items-center">
+                        <h1 class="text-xl md:text-2xl font-bold tracking-wider text-blue-600">PHARMA <span class="text-slate-800">PRO</span></h1>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <!-- Language Switcher -->
+                        <div class="flex bg-gray-100 rounded-lg p-1 text-xs md:text-sm">
+                            <a href="{{ route('lang.switch', 'en') }}" class="px-3 py-1 rounded {{ app()->getLocale() == 'en' ? 'bg-white shadow-sm font-bold text-blue-600' : 'text-gray-500' }}">EN</a>
+                            <a href="{{ route('lang.switch', 'bn') }}" class="px-3 py-1 rounded {{ app()->getLocale() == 'bn' ? 'bg-white shadow-sm font-bold text-blue-600' : 'text-gray-500' }}">বাংলা</a>
+                        </div>
+                        
+                        <!-- User Menu -->
+                        <div class="text-gray-700 font-medium text-sm md:text-base border-l pl-4">
+                            {{ auth()->user()->name ?? 'Admin User' }}
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="mt-6">
-                <a href="{{ route('dashboard') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('dashboard') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📊</span> {{ __('messages.dashboard') }}
-                </a>
-                <a href="{{ route('categories.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('categories.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📁</span> {{ __('messages.categories') }}
-                </a>
-                <a href="{{ route('medicines.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('medicines.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">💊</span> {{ __('messages.medicines') }}
-                </a>
-                <a href="{{ route('sales.pos') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('sales.pos') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">🛒</span> {{ __('messages.sales_pos') }}
-                </a>
-                <a href="{{ route('prescriptions.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('prescriptions.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📝</span> {{ __('messages.prescriptions') }}
-                </a>
-                <a href="{{ route('suppliers.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('suppliers.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">🚛</span> {{ __('messages.suppliers') }}
-                </a>
-                <a href="{{ route('reports.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('reports.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📈</span> {{ __('messages.reports') }}
-                </a>
-            </div>
-        </nav>
+
+            <!-- Lower Header: Horizontal Scrollable Menu -->
+            <nav class="bg-slate-800 text-white overflow-x-auto">
+                <div class="flex items-center h-12 px-4 md:px-8 space-x-6 md:space-x-8 whitespace-nowrap">
+                    <a href="{{ route('dashboard') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('dashboard') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.dashboard') }}
+                    </a>
+                    <a href="{{ route('categories.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('categories.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.categories') }}
+                    </a>
+                    <a href="{{ route('medicines.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('medicines.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.medicines') }}
+                    </a>
+                    <a href="{{ route('sales.pos') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('sales.pos') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.sales_pos') }}
+                    </a>
+                    <a href="{{ route('prescriptions.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('prescriptions.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.prescriptions') }}
+                    </a>
+                    <a href="{{ route('suppliers.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('suppliers.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.suppliers') }}
+                    </a>
+                    <a href="{{ route('reports.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('reports.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
+                        {{ __('messages.reports') }}
+                    </a>
+                </div>
+            </nav>
+        </header>
 
         <!-- Main Content -->
-        <div class="flex-1 flex flex-col">
-            <!-- Header -->
-            <header class="bg-white shadow-sm h-16 flex items-center justify-between px-8">
-                <div class="flex items-center">
-                    <button class="md:hidden mr-4 text-gray-600">☰</button>
-                    <h2 class="text-xl font-semibold text-gray-800">@yield('page_title')</h2>
-                </div>
-                <div class="flex items-center space-x-4">
-                    <!-- Language Switcher -->
-                    <div class="flex bg-gray-100 rounded-lg p-1">
-                        <a href="{{ route('lang.switch', 'en') }}" class="px-3 py-1 rounded {{ app()->getLocale() == 'en' ? 'bg-white shadow-sm font-bold text-blue-600' : 'text-gray-500' }}">EN</a>
-                        <a href="{{ route('lang.switch', 'bn') }}" class="px-3 py-1 rounded {{ app()->getLocale() == 'bn' ? 'bg-white shadow-sm font-bold text-blue-600' : 'text-gray-500' }}">বাংলা</a>
-                    </div>
-                    <div class="relative">
-                        <button class="flex items-center text-gray-700 font-medium">
-                            {{ auth()->user()->name ?? 'Admin User' }} ▼
-                        </button>
-                    </div>
-                </div>
-            </header>
+        <main class="flex-1 w-full p-4 md:p-8">
+            <div class="mb-6 flex justify-between items-center">
+                <h2 class="text-xl font-bold text-gray-800">@yield('page_title')</h2>
+            </div>
 
-            <!-- Page Content -->
-            <main class="p-8 flex-1">
-                @if(session('success'))
-                    <div class="mb-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 font-bold">
-                        {{ session('success') }}
-                    </div>
-                @endif
+            @if(session('success'))
+                <div class="mb-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 font-bold">
+                    {{ session('success') }}
+                </div>
+            @endif
 
+            <div class="w-full">
                 @yield('content')
-            </main>
+            </div>
+        </main>
 
-            <!-- Footer -->
-            <footer class="bg-white border-t p-4 text-center text-gray-600 text-sm">
-                &copy; {{ date('Y') }} PharmaPro Management System. Developed for Excellence.
-            </footer>
-        </div>
+        <!-- Footer -->
+        <footer class="bg-white border-t p-4 text-center text-gray-600 text-sm">
+            &copy; {{ date('Y') }} PharmaPro Management System. Developed for Excellence.
+        </footer>
     </div>
     @stack('scripts')
 </body>
