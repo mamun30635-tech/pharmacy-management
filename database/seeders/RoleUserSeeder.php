@@ -33,6 +33,10 @@ class RoleUserSeeder extends Seeder
             }
         });
 
+        if (Schema::hasColumn('users', 'role')) {
+            DB::statement("ALTER TABLE users MODIFY role VARCHAR(50) NOT NULL DEFAULT 'staff'");
+        }
+
         $now = now();
 
         $accounts = [
