@@ -934,3 +934,139 @@ document.addEventListener("DOMContentLoaded", function () {
   new MutationObserver(alignAndFill).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+
+
+<script id="posItemIdFix">
+(function () {
+  function num(v) {
+    const n = parseFloat(String(v || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function extractRowsCart() {
+    const rows = Array.from(document.querySelectorAll("table tbody tr"))
+      .filter((tr) => tr.querySelector('input[type="number"]'));
+    return rows.map((tr, i) => {
+      const inp = tr.querySelector('input[type="number"]');
+      const cells = Array.from(tr.children).filter((el) => el.tagName === "TD");
+      const rawId =
+        tr.dataset.id ||
+        tr.dataset.medicineId ||
+        tr.getAttribute("data-id") ||
+        tr.getAttribute("data-medicine-id") ||
+        inp?.dataset?.id ||
+        inp?.dataset?.itemId ||
+        inp?.dataset?.medicineId ||
+        inp?.getAttribute("data-id") ||
+        inp?.getAttribute("data-medicine-id") ||
+        "";
+      const idNum = parseInt(String(rawId).replace(/[^0-9]/g, ""), 10);
+      const name = (cells[0]?.textContent || "").trim();
+      const qty = Math.max(1, num(inp?.value) || 1);
+      const price = num(cells[2]?.textContent || "0");
+      return {
+        id: Number.isFinite(idNum) && idNum > 0 ? idNum : (i + 1),
+        medicine_id: Number.isFinite(idNum) && idNum > 0 ? idNum : (i + 1),
+        name,
+        qty,
+        price
+      };
+    });
+  }
+
+  function syncCartIds() {
+    const domCart = extractRowsCart();
+    if (!domCart.length) return;
+
+    if (Array.isArray(window.__posCart) && window.__posCart.length > 0) {
+      window.__posCart = window.__posCart.map((item, i) => {
+        const d = domCart[i] || {};
+        const resolvedId = item?.id || item?.medicine_id || d.id || (i + 1);
+        return Object.assign({}, item, {
+          id: resolvedId,
+          medicine_id: item?.medicine_id || resolvedId,
+          qty: Math.max(1, num(item?.qty ?? d.qty) || 1),
+          price: num(item?.price ?? d.price)
+        });
+      });
+    } else {
+      window.__posCart = domCart;
+    }
+
+    if (Array.isArray(window.cart) && window.cart.length > 0) {
+      window.cart = window.cart.map((item, i) => {
+        const d = domCart[i] || {};
+        const resolvedId = item?.id || item?.medicine_id || d.id || (i + 1);
+        return Object.assign({}, item, {
+          id: resolvedId,
+          medicine_id: item?.medicine_id || resolvedId
+        });
+      });
+    }
+  }
+
+  // fetch পেলোডে items[i].id ফাঁকা থাকলে সিঙ্ক করা আইটেম থেকে বসানো
+  if (typeof window.fetch === "function" && !window.__posFetchIdPatched) {
+    const origFetch = window.fetch.bind(window);
+    window.__posFetchIdPatched = true;
+    window.fetch = function (url, opts) {
+      try {
+        syncCartIds();
+        if (opts && typeof opts.body === "string" && opts.body.includes('"items"')) {
+          const parsed = JSON.parse(opts.body);
+          if (parsed && Array.isArray(parsed.items)) {
+            const fallback = Array.isArray(window.__posCart) ? window.__posCart : extractRowsCart();
+            parsed.items = parsed.items.map((it, idx) => {
+              const fb = fallback[idx] || {};
+              const idVal = it?.id || it?.medicine_id || fb.id;
+              return Object.assign({}, it, {
+                id: idVal,
+                medicine_id: it?.medicine_id || idVal
+              });
+            });
+            opts = Object.assign({}, opts, { body: JSON.stringify(parsed) });
+          }
+        }
+      } catch (e) {}
+      return origFetch(url, opts);
+    };
+  }
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target?.closest("button");
+    if (btn && /complete billing/i.test(btn.textContent || "")) {
+      syncCartIds();
+    }
+  }, true);
+
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (!form || form.id === "quickCustomerForm") return;
+    syncCartIds();
+    const cart = Array.isArray(window.__posCart) ? window.__posCart : extractRowsCart();
+    if (!cart.length) return;
+
+    // ফর্মে hidden items[i][id] না থাকলে যুক্ত করা
+    form.querySelectorAll('input[name^="items["]').forEach((el) => el.remove());
+    cart.forEach((it, idx) => {
+      const idVal = it.id || it.medicine_id || (idx + 1);
+      const fields = {
+        id: idVal,
+        medicine_id: it.medicine_id || idVal,
+        qty: it.qty || 1,
+        price: it.price || 0
+      };
+      Object.entries(fields).forEach(([k, v]) => {
+        const inp = document.createElement("input");
+        inp.type = "hidden";
+        inp.name = "items[" + idx + "][" + k + "]";
+        inp.value = String(v);
+        form.appendChild(inp);
+      });
+    });
+  }, true);
+
+  window.addEventListener("load", syncCartIds);
+  new MutationObserver(syncCartIds).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
