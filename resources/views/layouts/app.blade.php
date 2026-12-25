@@ -126,6 +126,12 @@
                     <a href="{{ route('suppliers.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('suppliers.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
                         {{ __('messages.suppliers') }}
                     </a>
+        <a href="{{ route('customers.index') }}" class="{{ request()->routeIs('customers.*') ? 'text-blue-400 font-bold border-b-2 border-blue-400' : 'text-white hover:text-blue-300' }} px-2 py-1 text-sm">
+            {{ app()->getLocale() == 'bn' ? 'কাস্টমার' : 'Customers' }}
+        </a>
+        <a href="{{ route('patients.index') }}" class="{{ request()->routeIs('patients.*') ? 'text-blue-400 font-bold border-b-2 border-blue-400' : 'text-white hover:text-blue-300' }} px-2 py-1 text-sm">
+            {{ app()->getLocale() == 'bn' ? 'রোগী' : 'Patients' }}
+        </a>
                     <a href="{{ route('reports.index') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('reports.*') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
                         {{ __('messages.reports') }}
                     </a>
