@@ -23,6 +23,14 @@
       "added_in_last_step": 25,
       "skipped_duplicates": 0,
       "remaining_in_batch": 0
+    },
+    "C-04": {
+      "name": "Renata Limited",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -100,6 +108,31 @@
     "C-03|rivotril-eq clopaz 0.5mg|clonazepam|in-cz-05",
     "C-03|clopid 75mg (in)|clopidogrel|in-cl-75",
     "C-03|calci-d|calcium carbonate + vitamin d3|in-cd-01",
-    "C-03|riconia|multivitamin + multiminerals|in-rc-01"
+    "C-03|riconia|multivitamin + multiminerals|in-rc-01",
+    "C-04|maxpro 20mg (rn)|esomeprazole|rn-mp-20",
+    "C-04|maxpro 40mg (rn)|esomeprazole|rn-mp-40",
+    "C-04|rolac 10mg|ketorolac tromethamine|rn-rl-10",
+    "C-04|rolac 30mg inj|ketorolac tromethamine|rn-rl-inj",
+    "C-04|cefotil 500mg|cefuroxime|rn-cf-500",
+    "C-04|cefotil 250mg|cefuroxime|rn-cf-250",
+    "C-04|fenadin 120mg|fexofenadine hydrochloride|rn-fn-120",
+    "C-04|fenadin 180mg|fexofenadine hydrochloride|rn-fn-180",
+    "C-04|xelfin 500mg|levofloxacin|rn-xf-500",
+    "C-04|algin 50mg|tiemonium methylsulphate|rn-ag-50",
+    "C-04|algin syrup 100ml|tiemonium methylsulphate|rn-ag-syp",
+    "C-04|maxpro mups 20mg|esomeprazole|rn-mp-m20",
+    "C-04|calboral-d|calcium carbonate + vitamin d3|rn-cb-d",
+    "C-04|calboral-dx|calcium + vitamin d3|rn-cb-dx",
+    "C-04|normanal 5mg|amlodipine|rn-nm-5",
+    "C-04|normanal plus 5/50|amlodipine + atenolol|rn-nmp-550",
+    "C-04|taven 5mg (rn)|amlodipine|rn-tv-5",
+    "C-04|remox 500mg|amoxicillin|rn-rm-500",
+    "C-04|oradin 10mg|loratadine|rn-od-10",
+    "C-04|asthalin 2mg|salbutamol|rn-as-2",
+    "C-04|renova 10mg|atorvastatin|rn-rv-10",
+    "C-04|renova 20mg|atorvastatin|rn-rv-20",
+    "C-04|clopidogrel 75mg (rn)|clopidogrel|rn-cl-75",
+    "C-04|r-saline|oral rehydration salts|rn-rs-01",
+    "C-04|zimax 500mg|azithromycin|rn-zx-500"
   ]
 }
