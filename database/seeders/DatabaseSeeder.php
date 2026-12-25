@@ -15,11 +15,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Default Admin User
+        \App\Models\User::factory()->create([
+            'name' => 'Super Admin',
+            'email' => 'admin@pharma.com',
+            'phone' => '01700000000',
+            'role' => 'admin',
+            'password' => \Illuminate\Support\Facades\Hash::make('password'),
+        ]);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            MedicineSeeder::class,
         ]);
     }
 }

@@ -11,12 +11,18 @@ class Medicine extends Model
         'supplier_id',
         'name',
         'generic_name',
+        'dosage_form',
+        'strength',
+        'manufacturer',
+        'indication_en',
+        'indication_bn',
         'batch_no',
         'expiry_date',
         'purchase_price',
         'sale_price',
         'stock_qty',
         'alert_qty',
+        'status',
     ];
 
     public function category()

@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             SetLocale::class,
         ]);
+        $middleware->alias([
+            'role' => \App\Http\Middleware::class . '\RoleMiddleware',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
