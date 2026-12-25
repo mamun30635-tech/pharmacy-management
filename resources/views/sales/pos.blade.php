@@ -584,9 +584,14 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 
+
+
+
 <script id="posBillingSync">
 document.addEventListener("DOMContentLoaded", function () {
-    const medBox = document.getElementById("posMedDropdown");
+    // Remove duplicate extra summary panel if present
+    document.querySelectorAll("#posLiveSummaryPanel").forEach(el => el.remove());
+
     const partyBox = document.getElementById("posPartyDropdown");
     const tbody = document.querySelector("table tbody");
     const discountInput = document.querySelector('input[name="discount"], input[id*="discount"]');
@@ -596,25 +601,31 @@ document.addEventListener("DOMContentLoaded", function () {
     let cart = [];
     let selectedParty = { type: "", id: "", name: "", phone: "", prev_due: 0 };
 
-    const billingCard = (paidInput && paidInput.closest(".bg-white")) || document.querySelector("form") || document.body;
-    let summaryPanel = document.getElementById("posLiveSummaryPanel");
-    if (!summaryPanel && billingCard) {
-        summaryPanel = document.createElement("div");
-        summaryPanel.id = "posLiveSummaryPanel";
-        summaryPanel.className = "mt-3 p-3 rounded border border-gray-300 bg-gray-50 text-sm space-y-1.5 text-black";
-        summaryPanel.innerHTML = `
-            <div class="flex justify-between"><span>সাবটোটাল / Subtotal</span><span id="posSubtotal" class="font-mono font-semibold">0.00</span></div>
-            <div class="flex justify-between"><span>ভ্যাট (5%) / VAT</span><span id="posVat" class="font-mono">0.00</span></div>
-            <div class="flex justify-between"><span>আজকের বিল / Grand Total</span><span id="posGrandTotal" class="font-mono font-bold text-blue-800">0.00</span></div>
-            <div class="flex justify-between border-t pt-1.5"><span>পূর্বের বকেয়া / Previous Due</span><span id="posPrevDue" class="font-mono font-semibold text-amber-700">0.00</span></div>
-            <div class="flex justify-between"><span>মোট দেনা (বিল + পূর্বের বকেয়া)</span><span id="posTotalWithPrev" class="font-mono font-bold">0.00</span></div>
-            <div class="flex justify-between border-t pt-1.5"><span>নতুন বকেয়া / Balance (+/-)</span><span id="posNetBalance" class="font-mono font-bold text-red-700">0.00</span></div>
-            <div id="posMemoryNote" class="text-xs text-gray-700 pt-1"></div>
+    // Insert compact Previous Due & Memory lines inside the existing billing box (right above due/submit)
+    const dueRow = Array.from(document.querySelectorAll("div, p, tr")).find(el =>
+        el.children.length <= 2 && (el.textContent || "").includes("বকেয়া")
+    );
+    let ledgerRow = document.getElementById("posPrevDueInline");
+    if (!ledgerRow && dueRow && dueRow.parentNode) {
+        ledgerRow = document.createElement("div");
+        ledgerRow.id = "posPrevDueInline";
+        ledgerRow.className = "mt-2 mb-2 px-3 py-2 rounded bg-gray-50 border border-gray-200 text-xs text-black space-y-1";
+        ledgerRow.innerHTML = `
+            <div class="flex justify-between"><span>পূর্বের বকেয়া / Prev Due</span><span id="posPrevDueVal" class="font-mono font-semibold">0.00</span></div>
+            <div id="posMemoryLine" class="text-gray-700">মেমোরি: হিসাব সম্পূর্ণ সমান (0.00)</div>
         `;
-        if (paidInput && paidInput.parentNode) {
-            paidInput.parentNode.insertAdjacentElement("afterend", summaryPanel);
-        } else {
-            billingCard.appendChild(summaryPanel);
+        dueRow.parentNode.insertBefore(ledgerRow, dueRow);
+    }
+
+    function dedupeEmptyRows() {
+        if (!tbody) return;
+        const emptyRows = Array.from(tbody.querySelectorAll("tr")).filter(tr =>
+            (tr.textContent || "").includes("কোনো ফলাফল পাওয়া যায়নি")
+        );
+        if (cart.length > 0) {
+            emptyRows.forEach(tr => tr.remove());
+        } else if (emptyRows.length > 1) {
+            emptyRows.slice(1).forEach(tr => tr.remove());
         }
     }
 
@@ -624,43 +635,20 @@ document.addEventListener("DOMContentLoaded", function () {
         const discount = parseFloat(discountInput ? discountInput.value : 0) || 0;
         const grandTotal = Math.max(0, subtotal + vat - discount);
         const prevDue = parseFloat(selectedParty.prev_due || 0) || 0;
-        const totalWithPrev = grandTotal + prevDue;
         const paid = parseFloat(paidInput ? paidInput.value : 0) || 0;
-        const netBalance = totalWithPrev - paid;
+        const netBalance = (grandTotal + prevDue) - paid;
 
-        if (tbody) {
-            if (!cart.length) {
-                tbody.innerHTML = "<tr><td colspan=\"4\" class=\"text-center py-6 text-gray-500\">কোনো ফলাফল পাওয়া যায়নি</td></tr>";
-            } else {
-                tbody.innerHTML = cart.map((item, idx) => `
-                    <tr class="border-b">
-                        <td class="px-4 py-3 font-semibold">${item.name}</td>
-                        <td class="px-4 py-3"><input type="number" min="1" value="${item.qty}" data-sync-idx="${idx}" class="pos-sync-qty border rounded px-2 py-1 w-20 text-center"></td>
-                        <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
-                        <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
-                    </tr>
-                `).join("");
-            }
+        if (tbody && cart.length > 0) {
+            tbody.innerHTML = cart.map((item, idx) => `
+                <tr class="border-b">
+                    <td class="px-4 py-3 font-semibold">${item.name}</td>
+                    <td class="px-4 py-3"><input type="number" min="1" value="${item.qty}" data-sync-idx="${idx}" class="pos-sync-qty border rounded px-2 py-1 w-20 text-center"></td>
+                    <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
+                    <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
+                </tr>
+            `).join("");
         }
-
-        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
-        setTxt("posSubtotal", subtotal.toFixed(2));
-        setTxt("posVat", vat.toFixed(2));
-        setTxt("posGrandTotal", grandTotal.toFixed(2));
-        setTxt("posPrevDue", prevDue.toFixed(2));
-        setTxt("posTotalWithPrev", totalWithPrev.toFixed(2));
-        setTxt("posNetBalance", netBalance.toFixed(2));
-
-        const noteEl = document.getElementById("posMemoryNote");
-        if (noteEl) {
-            if (netBalance > 0) {
-                noteEl.textContent = "মেমোরি: বিল শেষে কাস্টমারের বকেয়া হবে " + netBalance.toFixed(2) + " টাকা।";
-            } else if (netBalance < 0) {
-                noteEl.textContent = "মেমোরি: অতিরিক্ত জমা / অ্যাডভান্স থাকবে " + Math.abs(netBalance).toFixed(2) + " টাকা।";
-            } else {
-                noteEl.textContent = "মেমোরি: হিসাব সম্পূর্ণ সমান (0.00)।";
-            }
-        }
+        dedupeEmptyRows();
 
         document.querySelectorAll("div, tr, p").forEach(row => {
             if (row.children.length === 2) {
@@ -672,6 +660,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 else if (k.includes("বকেয়া")) v.textContent = netBalance.toFixed(2);
             }
         });
+
+        const prevEl = document.getElementById("posPrevDueVal");
+        if (prevEl) prevEl.textContent = prevDue.toFixed(2);
+
+        const memEl = document.getElementById("posMemoryLine");
+        if (memEl) {
+            if (netBalance > 0) memEl.textContent = "মেমোরি: বিল শেষে বকেয়া " + netBalance.toFixed(2) + " টাকা";
+            else if (netBalance < 0) memEl.textContent = "মেমোরি: অতিরিক্ত জমা / অ্যাডভান্স " + Math.abs(netBalance).toFixed(2) + " টাকা";
+            else memEl.textContent = "মেমোরি: হিসাব সম্পূর্ণ সমান (0.00)";
+        }
     }
 
     document.addEventListener("click", function (e) {
