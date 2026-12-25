@@ -10,6 +10,8 @@ class Medicine extends Model
         'category_id',
         'supplier_id',
         'name',
+        'name_bn',
+        'name_en',
         'generic_name',
         'dosage_form',
         'strength',

@@ -13,9 +13,9 @@ class SupplierController extends Controller
 
         $suppliers = Supplier::when($search, function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
-                      ->orWhere('phone', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%")
-                      ->orWhere('address', 'like', "%{$search}%");
+                      ->orWhere('name_bn', 'like', "%{$search}%")
+                      ->orWhere('name_en', 'like', "%{$search}%")
+                      ->orWhere('phone', 'like', "%{$search}%");
             })
             ->latest()
             ->paginate(10)
@@ -27,42 +27,38 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'nullable|string|max:500',
-            'due_balance' => 'nullable|numeric|min:0',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
         ]);
 
-        Supplier::create($request->all());
+        $data = $request->all();
+        $data['name'] = $request->name_en;
+        $data['address'] = $request->address_en;
 
-        return redirect()->route('suppliers.index')->with('success', app()->getLocale() == 'bn' ? 'সাপ্লায়ার সফলভাবে যুক্ত করা হয়েছে!' : 'Supplier added successfully!');
+        Supplier::create($data);
+
+        return redirect()->route('suppliers.index')->with('success', 'Success!');
     }
 
     public function update(Request $request, Supplier $supplier)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'address' => 'nullable|string|max:500',
-            'due_balance' => 'nullable|numeric|min:0',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
         ]);
 
-        $supplier->update($request->all());
+        $data = $request->all();
+        $data['name'] = $request->name_en;
+        $data['address'] = $request->address_en;
 
-        return redirect()->route('suppliers.index')->with('success', app()->getLocale() == 'bn' ? 'সাপ্লায়ার তথ্য আপডেট করা হয়েছে!' : 'Supplier updated successfully!');
+        $supplier->update($data);
+
+        return redirect()->route('suppliers.index')->with('success', 'Success!');
     }
 
     public function destroy(Supplier $supplier)
     {
-        // Check for medicines associated with this supplier
-        if ($supplier->medicines()->count() > 0) {
-            return redirect()->route('suppliers.index')->with('error', app()->getLocale() == 'bn' ? 'এই সাপ্লায়ারের ওষুধ থাকায় এটি ডিলিট করা যাবে না!' : 'Cannot delete supplier with associated medicines!');
-        }
-
         $supplier->delete();
-
-        return redirect()->route('suppliers.index')->with('success', app()->getLocale() == 'bn' ? 'সাপ্লায়ার ডিলিট করা হয়েছে!' : 'Supplier deleted successfully!');
+        return redirect()->route('suppliers.index')->with('success', 'Deleted!');
     }
 }

@@ -40,25 +40,25 @@
             </div>
             <div class="mt-6">
                 <a href="{{ route('dashboard') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('dashboard') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📊</span> {{ __('Dashboard') }}
+                    <span class="mr-3">📊</span> {{ __('messages.dashboard') }}
                 </a>
                 <a href="{{ route('categories.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('categories.*') ? 'sidebar-link-active' : '' }}">
-                    <span class="mr-3">📁</span> {{ __('Categories') }}
+                    <span class="mr-3">📁</span> {{ __('messages.categories') }}
                 </a>
-                <a href="#" class="flex items-center px-6 py-3 hover:bg-slate-800 transition">
-                    <span class="mr-3">💊</span> {{ __('Medicines') }}
+                <a href="{{ route('medicines.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('medicines.*') ? 'sidebar-link-active' : '' }}">
+                    <span class="mr-3">💊</span> {{ __('messages.medicines') }}
                 </a>
-                <a href="#" class="flex items-center px-6 py-3 hover:bg-slate-800 transition">
-                    <span class="mr-3">🛒</span> {{ __('Sales / POS') }}
+                <a href="{{ route('sales.pos') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('sales.pos') ? 'sidebar-link-active' : '' }}">
+                    <span class="mr-3">🛒</span> {{ __('messages.sales_pos') }}
                 </a>
-                <a href="#" class="flex items-center px-6 py-3 hover:bg-slate-800 transition">
-                    <span class="mr-3">📝</span> {{ __('Prescriptions') }}
+                <a href="{{ route('prescriptions.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('prescriptions.*') ? 'sidebar-link-active' : '' }}">
+                    <span class="mr-3">📝</span> {{ __('messages.prescriptions') }}
                 </a>
-                <a href="#" class="flex items-center px-6 py-3 hover:bg-slate-800 transition">
-                    <span class="mr-3">🚛</span> {{ __('Suppliers') }}
+                <a href="{{ route('suppliers.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('suppliers.*') ? 'sidebar-link-active' : '' }}">
+                    <span class="mr-3">🚛</span> {{ __('messages.suppliers') }}
                 </a>
-                <a href="#" class="flex items-center px-6 py-3 hover:bg-slate-800 transition">
-                    <span class="mr-3">📈</span> {{ __('Reports') }}
+                <a href="{{ route('reports.index') }}" class="flex items-center px-6 py-3 hover:bg-slate-800 transition {{ request()->routeIs('reports.*') ? 'sidebar-link-active' : '' }}">
+                    <span class="mr-3">📈</span> {{ __('messages.reports') }}
                 </a>
             </div>
         </nav>

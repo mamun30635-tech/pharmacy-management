@@ -14,6 +14,8 @@ class CategoryController extends Controller
         $categories = Category::withCount('medicines')
             ->when($search, function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
+                      ->orWhere('name_bn', 'like', "%{$search}%")
+                      ->orWhere('name_en', 'like', "%{$search}%")
                       ->orWhere('description', 'like', "%{$search}%");
             })
             ->latest()
@@ -28,51 +30,41 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name',
-            'description' => 'nullable|string|max:500',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
         ]);
 
-        Category::create($request->only('name', 'description'));
+        $data = $request->all();
+        $data['name'] = $request->name_en; // Default name as fallback
+        $data['description'] = $request->description_en;
 
-        $msg = app()->getLocale() == 'bn'
-            ? 'ক্যাটাগরি সফলভাবে যুক্ত করা হয়েছে!'
-            : 'Category added successfully!';
+        Category::create($data);
 
-        return redirect()->route('categories.index')->with('success', $msg);
+        return redirect()->route('categories.index')->with('success', app()->getLocale() == 'bn' ? 'সফলভাবে যুক্ত হয়েছে!' : 'Added successfully!');
     }
 
     public function update(Request $request, Category $category)
     {
         $request->validate([
-            'name' => 'required|string|max:255|unique:categories,name,' . $category->id,
-            'description' => 'nullable|string|max:500',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
         ]);
 
-        $category->update($request->only('name', 'description'));
+        $data = $request->all();
+        $data['name'] = $request->name_en;
+        $data['description'] = $request->description_en;
 
-        $msg = app()->getLocale() == 'bn'
-            ? 'ক্যাটাগরি সফলভাবে আপডেট করা হয়েছে!'
-            : 'Category updated successfully!';
+        $category->update($data);
 
-        return redirect()->route('categories.index')->with('success', $msg);
+        return redirect()->route('categories.index')->with('success', app()->getLocale() == 'bn' ? 'সফলভাবে আপডেট হয়েছে!' : 'Updated successfully!');
     }
 
     public function destroy(Category $category)
     {
         if ($category->medicines()->count() > 0) {
-            $msg = app()->getLocale() == 'bn'
-                ? 'এই ক্যাটাগরিতে ওষুধ যুক্ত থাকায় এটি ডিলিট করা যাবে না!'
-                : 'Cannot delete this category because it has associated medicines!';
-
-            return redirect()->route('categories.index')->with('error', $msg);
+            return redirect()->route('categories.index')->with('error', 'Cannot delete category with medicines!');
         }
-
         $category->delete();
-
-        $msg = app()->getLocale() == 'bn'
-            ? 'ক্যাটাগরি সফলভাবে ডিলিট করা হয়েছে!'
-            : 'Category deleted successfully!';
-
-        return redirect()->route('categories.index')->with('success', $msg);
+        return redirect()->route('categories.index')->with('success', 'Deleted successfully!');
     }
 }

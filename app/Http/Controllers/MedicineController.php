@@ -17,8 +17,9 @@ class MedicineController extends Controller
         $medicines = Medicine::with(['category', 'supplier'])
             ->when($search, function ($query, $search) {
                 $query->where('name', 'like', "%{$search}%")
-                      ->orWhere('generic_name', 'like', "%{$search}%")
-                      ->orWhere('manufacturer', 'like', "%{$search}%");
+                      ->orWhere('name_bn', 'like', "%{$search}%")
+                      ->orWhere('name_en', 'like', "%{$search}%")
+                      ->orWhere('generic_name', 'like', "%{$search}%");
             })
             ->when($category_id, function ($query, $category_id) {
                 $query->where('category_id', $category_id);
@@ -36,39 +37,42 @@ class MedicineController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'generic_name' => 'nullable|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'supplier_id' => 'nullable|exists:suppliers,id',
-            'dosage_form' => 'nullable|string',
-            'strength' => 'nullable|string',
-            'purchase_price' => 'required|numeric|min:0',
-            'sale_price' => 'required|numeric|min:0',
-            'stock_qty' => 'required|integer|min:0',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
+            'purchase_price' => 'required|numeric',
+            'sale_price' => 'required|numeric',
+            'stock_qty' => 'required|integer',
         ]);
 
-        Medicine::create($request->all());
+        $data = $request->all();
+        $data['name'] = $request->name_en;
 
-        return redirect()->route('medicines.index')->with('success', app()->getLocale() == 'bn' ? 'ওষুধ সফলভাবে যুক্ত করা হয়েছে!' : 'Medicine added successfully!');
+        Medicine::create($data);
+
+        return redirect()->route('medicines.index')->with('success', 'Success!');
     }
 
     public function update(Request $request, Medicine $medicine)
     {
         $request->validate([
-            'name' => 'required|string|max:255',
-            'purchase_price' => 'required|numeric|min:0',
-            'sale_price' => 'required|numeric|min:0',
-            'stock_qty' => 'required|integer|min:0',
+            'name_en' => 'required|string|max:255',
+            'name_bn' => 'required|string|max:255',
+            'purchase_price' => 'required|numeric',
+            'sale_price' => 'required|numeric',
+            'stock_qty' => 'required|integer',
         ]);
 
-        $medicine->update($request->all());
+        $data = $request->all();
+        $data['name'] = $request->name_en;
 
-        return redirect()->route('medicines.index')->with('success', app()->getLocale() == 'bn' ? 'ওষুধের তথ্য আপডেট করা হয়েছে!' : 'Medicine updated successfully!');
+        $medicine->update($data);
+
+        return redirect()->route('medicines.index')->with('success', 'Success!');
     }
 
     public function destroy(Medicine $medicine)
     {
         $medicine->delete();
-        return redirect()->route('medicines.index')->with('success', app()->getLocale() == 'bn' ? 'ওষুধ ডিলিট করা হয়েছে!' : 'Medicine deleted successfully!');
+        return redirect()->route('medicines.index')->with('success', 'Deleted!');
     }
 }
