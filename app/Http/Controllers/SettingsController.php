@@ -42,9 +42,7 @@ class SettingsController extends Controller
     {
         $settings = $this->loadSettings();
         $bannerRel = $settings['dashboard_banner'] ?? 'images/dashboard-banner.png';
-        $bannerUrl = Str::startsWith($bannerRel, ['http://', 'https://'])
-            ? $bannerRel
-            : asset(ltrim($bannerRel, '/'));
+        $bannerUrl = Str::startsWith($bannerRel, ['http://', 'https://']) ? $bannerRel : route('settings.banner.image') . '?v=' . @filemtime($this->resolveBannerFile($bannerRel) ?? public_path('images/dashboard-banner.png'));
 
         return response()->view('settings.index', [
             'settings' => $settings,
@@ -69,6 +67,9 @@ class SettingsController extends Controller
         $targetDir = public_path('images/banners');
         File::ensureDirectoryExists($targetDir);
         $file->move($targetDir, $filename);
+        $mirrorDir = storage_path('app/banners');
+        File::ensureDirectoryExists($mirrorDir);
+        @copy($targetDir . '/' . $filename, $mirrorDir . '/' . $filename);
 
         $relPath = 'images/banners/' . $filename;
         $settings = $this->loadSettings();
@@ -86,4 +87,48 @@ class SettingsController extends Controller
 
         return back()->with('status', 'ড্যাশবোর্ডের ছবি ডিফল্ট ফার্মেসি ব্যানারে রিসেট করা হয়েছে।');
     }
+
+    private function resolveBannerFile(string $rel): ?string
+    {
+        $clean = ltrim($rel, '/');
+        $candidates = [
+            public_path($clean),
+            base_path($clean),
+            base_path('public/' . $clean),
+            storage_path('app/' . $clean),
+            storage_path('app/banners/' . basename($clean)),
+        ];
+
+        foreach ($candidates as $full) {
+            if (is_file($full) && is_readable($full)) {
+                return $full;
+            }
+        }
+        return null;
+    }
+
+    public function bannerImage()
+    {
+        $settings = $this->loadSettings();
+        $rel = $settings['dashboard_banner'] ?? 'images/dashboard-banner.png';
+        $full = $this->resolveBannerFile($rel) ?? $this->resolveBannerFile('images/dashboard-banner.png');
+
+        if (!$full) {
+            abort(404);
+        }
+
+        $ext = strtolower(pathinfo($full, PATHINFO_EXTENSION));
+        $mime = match ($ext) {
+            'jpg', 'jpeg' => 'image/jpeg',
+            'webp' => 'image/webp',
+            'svg' => 'image/svg+xml',
+            default => 'image/png',
+        };
+
+        return response()->file($full, [
+            'Content-Type' => $mime,
+            'Cache-Control' => 'no-cache, must-revalidate',
+        ]);
+    }
+
 }

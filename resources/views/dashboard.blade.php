@@ -11,18 +11,27 @@
       }
   }
   $cleanRel = ltrim($bannerRel, '/');
-  $fullPath = public_path($cleanRel);
-  $ver = file_exists($fullPath) ? filemtime($fullPath) : time();
+  $candidates = [
+      public_path($cleanRel),
+      base_path($cleanRel),
+      base_path('public/' . $cleanRel),
+      storage_path('app/banners/' . basename($cleanRel)),
+      public_path('images/dashboard-banner.png'),
+  ];
+  $ver = time();
+  foreach ($candidates as $c) {
+      if (file_exists($c)) { $ver = filemtime($c); break; }
+  }
   $bannerUrl = \Illuminate\Support\Str::startsWith($bannerRel, ['http://', 'https://'])
       ? $bannerRel
-      : asset($cleanRel) . '?v=' . $ver;
+      : route('settings.banner.image') . '?v=' . $ver;
 @endphp
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
   <div class="rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
     <img
       src="{{ $bannerUrl }}"
-      alt="Smart Pharmacy Inventory Management System"
+      alt="Pharmacy Dashboard Banner"
       class="w-full h-[64vh] min-h-[340px] object-cover object-center block"
     >
   </div>
