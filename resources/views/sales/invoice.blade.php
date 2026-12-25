@@ -56,38 +56,36 @@
         </tbody>
     </table>
 
-    <!-- Totals -->
-    <div class="flex justify-end">
-        <div class="w-64 space-y-3">
-            <div class="flex justify-between text-gray-500">
-                <span>{{ __('messages.subtotal') }}</span>
-                <span class="font-bold">৳{{ locale_num(number_format($sale->subtotal, 2)) }}</span>
-            </div>
-            <div class="flex justify-between text-gray-500">
-                <span>{{ __('messages.vat') }} (5%)</span>
-                <span class="font-bold">৳{{ locale_num(number_format($sale->tax, 2)) }}</span>
-            </div>
-            @if($sale->discount > 0)
-                <div class="flex justify-between text-red-500">
-                    <span>{{ __('messages.discount') }}</span>
-                    <span class="font-bold">-৳{{ locale_num(number_format($sale->discount, 2)) }}</span>
-                </div>
-            @endif
-            <div class="flex justify-between text-2xl font-black text-blue-600 pt-3 border-t">
-                <span>{{ __('messages.total') }}</span>
-                <span>৳{{ locale_num(number_format($sale->total, 2)) }}</span>
-            </div>
-            <div class="flex justify-between text-green-600 font-bold">
-                <span>Paid</span>
-                <span>৳{{ locale_num(number_format($sale->paid, 2)) }}</span>
-            </div>
-            @if($sale->due > 0)
-                <div class="flex justify-between text-red-600 font-black p-2 bg-red-50 rounded-lg">
-                    <span>{{ __('messages.due_balance') }}</span>
-                    <span>৳{{ locale_num(number_format($sale->due, 2)) }}</span>
-                </div>
-            @endif
+        <!-- Totals -->
+    <div id="memo-totals-full" class="w-full border-t border-gray-100 pt-6 space-y-3">
+        <div class="flex items-center justify-between text-gray-500">
+            <span class="text-left">{{ __('messages.subtotal') }}</span>
+            <span class="font-bold text-right tabular-nums">৳{{ locale_num(number_format($sale->subtotal, 2)) }}</span>
         </div>
+        <div class="flex items-center justify-between text-gray-500">
+            <span class="text-left">{{ __('messages.vat') }} (5%)</span>
+            <span class="font-bold text-right tabular-nums">৳{{ locale_num(number_format($sale->tax, 2)) }}</span>
+        </div>
+        @if($sale->discount > 0)
+            <div class="flex items-center justify-between text-red-500">
+                <span class="text-left">{{ __('messages.discount') }}</span>
+                <span class="font-bold text-right tabular-nums">-৳{{ locale_num(number_format($sale->discount, 2)) }}</span>
+            </div>
+        @endif
+        <div class="flex items-center justify-between text-2xl font-black text-blue-600 pt-3 border-t">
+            <span class="text-left">{{ __('messages.total') }}</span>
+            <span class="text-right tabular-nums">৳{{ locale_num(number_format($sale->total, 2)) }}</span>
+        </div>
+        <div class="flex items-center justify-between text-green-600 font-bold">
+            <span class="text-left">Paid</span>
+            <span class="text-right tabular-nums">৳{{ locale_num(number_format($sale->paid, 2)) }}</span>
+        </div>
+        @if($sale->due > 0)
+            <div class="flex items-center justify-between text-red-600 font-black p-2 bg-red-50 rounded-lg">
+                <span class="text-left">{{ __('messages.due_balance') }}</span>
+                <span class="text-right tabular-nums">৳{{ locale_num(number_format($sale->due, 2)) }}</span>
+            </div>
+        @endif
     </div>
 
     <!-- Footer -->
@@ -96,30 +94,30 @@
         <button onclick="window.print()" class="bg-gray-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-black transition print:hidden">Print Invoice</button>
     </div>
 </div>
+<style id="memo-totals-full-style">
+  #memo-totals-full {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    display: block !important;
+  }
+  #memo-totals-full > div {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  #memo-totals-full > div > span:first-child {
+    text-align: left !important;
+    margin-right: auto !important;
+  }
+  #memo-totals-full > div > span:last-child {
+    text-align: right !important;
+    margin-left: auto !important;
+    white-space: nowrap !important;
+  }
+</style>
 @endsection
 
 
-<style id="memoFullWidthFix">
-  .invoice-box, .invoice-card, .invoice-container, .memo-box, .receipt-box,
-  [class*="invoice"], [class*="memo"], main .max-w-4xl, main .max-w-3xl, main .max-w-2xl, main .max-w-5xl {
-    max-width: 100% !important;
-    width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-  .invoice-wrapper, .bg-white.rounded-2xl, .bg-white.shadow, .bg-white.rounded-xl {
-    max-width: 100% !important;
-    width: 100% !important;
-  }
-  @media print {
-    @page { size: auto; margin: 8mm; }
-    body, .invoice-box, .invoice-card, [class*="invoice"] {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
-      box-shadow: none !important;
-    }
-  }
-</style>
