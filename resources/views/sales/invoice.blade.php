@@ -97,3 +97,29 @@
     </div>
 </div>
 @endsection
+
+
+<style id="memoFullWidthFix">
+  .invoice-box, .invoice-card, .invoice-container, .memo-box, .receipt-box,
+  [class*="invoice"], [class*="memo"], main .max-w-4xl, main .max-w-3xl, main .max-w-2xl, main .max-w-5xl {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .invoice-wrapper, .bg-white.rounded-2xl, .bg-white.shadow, .bg-white.rounded-xl {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  @media print {
+    @page { size: auto; margin: 8mm; }
+    body, .invoice-box, .invoice-card, [class*="invoice"] {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      box-shadow: none !important;
+    }
+  }
+</style>
