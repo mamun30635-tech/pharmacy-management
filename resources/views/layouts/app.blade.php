@@ -79,10 +79,10 @@
         .container-fluid, .max-w-7xl { min-width: 1200px !important; max-width: 1280px !important; margin: 0 auto !important; }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased overflow-x-hidden w-full">
     <div class="min-h-screen flex flex-col">
         <!-- Top Navigation Bar -->
-        <header class="bg-gradient-to-r from-[#064e3b] via-[#0f766e] to-[#0d9488] text-white shadow-sm sticky top-0 z-50">
+        <header class="w-full max-w-full overflow-x-hidden bg-gradient-to-r from-[#064e3b] via-[#0f766e] to-[#0d9488] text-white shadow-sm sticky top-0 z-50">
             <!-- Upper Header: Logo, Language & User -->
             <div class="border-b">
                 <div class="flex justify-between items-center h-16 px-4 md:px-8">
@@ -102,7 +102,7 @@
                             {{ auth()->user()->name ?? 'Admin User' }}
     <a href="{{ route('profile.edit') }}" class="px-3 py-1 rounded-lg bg-black/20 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">প্রোফাইল</a>
     <a href="{{ route('settings.index') }}" class="px-3 py-1 rounded-lg bg-black/20 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition mr-1">সেটিংস</a>
-    <form method="POST" action="{{ route('logout') }}" class="inline-block ml-2">
+    <form method="POST" action="{{ route('logout') }}" class="inline-flex items-center">
       @csrf
       <button type="submit" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
         লগআউট

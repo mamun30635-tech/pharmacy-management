@@ -27,12 +27,12 @@
       : route('settings.banner.image') . '?v=' . $ver;
 @endphp
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-  <div class="rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
+<div class="w-full px-2 sm:px-4 lg:px-6 py-3 sm:py-5">
+  <div class="w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
     <img
       src="{{ $bannerUrl }}"
-      alt="Pharmacy Dashboard Banner"
-      class="w-full h-[64vh] min-h-[340px] object-cover object-center block"
+      alt="Smart Pharmacy Inventory Management System"
+      class="w-full h-auto max-h-[78vh] object-contain mx-auto block bg-white"
     >
   </div>
 </div>
