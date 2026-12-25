@@ -385,4 +385,85 @@
     }
 </script>
 @endpush
+
+<script id="posLiveSearchInit">
+document.addEventListener("DOMContentLoaded", function () {
+    // Live Customer / Patient Phone & Name Search
+    const partyInput = document.querySelector('input[placeholder*="customer"], input[placeholder*="patient"], input[placeholder*="কাস্টমার"], input[placeholder*="রোগী"]');
+    if (partyInput) {
+        let partyBox = document.createElement("div");
+        partyBox.className = "bg-white border border-gray-300 rounded shadow-lg mt-1 max-h-56 overflow-y-auto hidden z-50";
+        partyBox.style.position = "absolute";
+        partyBox.style.width = partyInput.offsetWidth ? partyInput.offsetWidth + "px" : "100%";
+        partyInput.parentNode.style.position = "relative";
+        partyInput.parentNode.appendChild(partyBox);
+
+        partyInput.addEventListener("input", function () {
+            const q = this.value.trim();
+            if (q.length < 1) { partyBox.classList.add("hidden"); return; }
+            fetch("/pos/search-party?q=" + encodeURIComponent(q))
+                .then(r => r.json())
+                .then(items => {
+                    if (!items.length) {
+                        partyBox.innerHTML = '<div class="px-3 py-2 text-sm text-gray-600">No result found / কোনো ফলাফল পাওয়া যায়নি</div>';
+                    } else {
+                        partyBox.innerHTML = items.map(it =>
+                            `<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b text-sm" data-name="${it.name}" data-phone="${it.phone || ""}" data-type="${it.type}" data-id="${it.id}">
+                                <strong>${it.name}</strong> <span class="text-gray-600 font-mono">${it.phone || ""}</span>
+                                <span class="text-xs ml-1 px-1.5 py-0.5 rounded bg-gray-200">${it.type === "patient" ? "রোগী/Patient" : "কাস্টমার/Customer"}</span>
+                            </div>`
+                        ).join("");
+                    }
+                    partyBox.classList.remove("hidden");
+                }).catch(() => {});
+        });
+
+        partyBox.addEventListener("click", function (e) {
+            const row = e.target.closest("[data-id]");
+            if (!row) return;
+            partyInput.value = row.dataset.name + (row.dataset.phone ? " (" + row.dataset.phone + ")" : "");
+            partyBox.classList.add("hidden");
+        });
+    }
+
+    // Live Medicine / Product Search
+    const medInput = document.querySelector('input[placeholder*="Napa"], input[placeholder*="medicine"], input[placeholder*="ওষুধ"], input[type="search"]');
+    if (medInput) {
+        let medBox = document.createElement("div");
+        medBox.className = "bg-white border border-gray-300 rounded shadow-lg mt-1 max-h-56 overflow-y-auto hidden z-50";
+        medBox.style.position = "absolute";
+        medBox.style.width = "100%";
+        medInput.parentNode.style.position = "relative";
+        medInput.parentNode.appendChild(medBox);
+
+        medInput.addEventListener("input", function () {
+            const q = this.value.trim();
+            if (q.length < 1) { medBox.classList.add("hidden"); return; }
+            fetch("/pos/search-medicine?q=" + encodeURIComponent(q))
+                .then(r => r.json())
+                .then(items => {
+                    if (!items.length) {
+                        medBox.innerHTML = '<div class="px-3 py-2 text-sm text-gray-600">No medicine found / কোনো ওষুধ পাওয়া যায়নি</div>';
+                    } else {
+                        medBox.innerHTML = items.map(it =>
+                            `<div class="px-3 py-2 hover:bg-blue-50 cursor-pointer border-b text-sm flex justify-between" data-name="${it.name}">
+                                <span><strong>${it.name}</strong> (Stock: ${it.stock})</span>
+                                <span class="font-mono font-bold">৳${Number(it.price).toFixed(2)}</span>
+                            </div>`
+                        ).join("");
+                    }
+                    medBox.classList.remove("hidden");
+                }).catch(() => {});
+        });
+
+        medBox.addEventListener("click", function (e) {
+            const row = e.target.closest("[data-name]");
+            if (!row) return;
+            medInput.value = row.dataset.name;
+            medBox.classList.add("hidden");
+        });
+    }
+});
+</script>
+
 @endsection

@@ -64,3 +64,19 @@ Route::get("/pos/search-party", function (\Illuminate\Http\Request $request) {
         ->map(fn($p) => ["type" => "patient", "id" => $p->id, "name" => $p->name, "phone" => $p->phone]);
     return response()->json($customers->concat($patients)->values());
 })->name("pos.search_party");
+
+Route::get("/pos/search-medicine", function (\Illuminate\Http\Request $request) {
+    $q = trim($request->get("q", ""));
+    if ($q === "") return response()->json([]);
+    $meds = \App\Models\Medicine::where("name", "like", "%$q%")
+        ->orWhere("generic_name", "like", "%$q%")
+        ->orWhere("batch_no", "like", "%$q%")
+        ->limit(15)->get()
+        ->map(fn($m) => [
+            "id" => $m->id,
+            "name" => $m->name,
+            "price" => $m->selling_price ?? $m->price ?? 0,
+            "stock" => $m->stock ?? $m->quantity ?? 0,
+        ]);
+    return response()->json($meds);
+})->name("pos.search_medicine");
