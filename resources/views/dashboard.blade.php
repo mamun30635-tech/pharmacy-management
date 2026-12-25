@@ -10,16 +10,19 @@
           $bannerRel = $decoded['dashboard_banner'];
       }
   }
+  $cleanRel = ltrim($bannerRel, '/');
+  $fullPath = public_path($cleanRel);
+  $ver = file_exists($fullPath) ? filemtime($fullPath) : time();
   $bannerUrl = \Illuminate\Support\Str::startsWith($bannerRel, ['http://', 'https://'])
       ? $bannerRel
-      : asset(ltrim($bannerRel, '/'));
+      : asset($cleanRel) . '?v=' . $ver;
 @endphp
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
   <div class="rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
     <img
       src="{{ $bannerUrl }}"
-      alt="Pharmacy Dashboard Banner"
+      alt="Smart Pharmacy Inventory Management System"
       class="w-full h-[64vh] min-h-[340px] object-cover object-center block"
     >
   </div>
