@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\PatientController;
 
@@ -97,3 +98,7 @@ Route::get("/pos/search-medicine", function (\Illuminate\Http\Request $request) 
         ]);
     return response()->json($meds);
 })->name("pos.search_medicine");
+
+Route::get('/login', [AuthController::class, 'showLogin']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
