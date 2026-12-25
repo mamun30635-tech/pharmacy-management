@@ -56,12 +56,24 @@ Route::get("/pos/search-party", function (\Illuminate\Http\Request $request) {
     $customers = \App\Models\Customer::where("name", "like", "%$q%")
         ->orWhere("phone", "like", "%$q%")
         ->limit(10)->get()
-        ->map(fn($c) => ["type" => "customer", "id" => $c->id, "name" => $c->name, "phone" => $c->phone]);
+        ->map(fn($c) => [
+            "type" => "customer",
+            "id" => $c->id,
+            "name" => $c->name,
+            "phone" => $c->phone,
+            "prev_due" => (float) ($c->opening_due ?? $c->due ?? $c->balance ?? 0),
+        ]);
     $patients = \App\Models\Patient::where("name", "like", "%$q%")
         ->orWhere("phone", "like", "%$q%")
         ->orWhere("patient_id", "like", "%$q%")
         ->limit(10)->get()
-        ->map(fn($p) => ["type" => "patient", "id" => $p->id, "name" => $p->name, "phone" => $p->phone]);
+        ->map(fn($p) => [
+            "type" => "patient",
+            "id" => $p->id,
+            "name" => $p->name,
+            "phone" => $p->phone,
+            "prev_due" => 0,
+        ]);
     return response()->json($customers->concat($patients)->values());
 })->name("pos.search_party");
 
