@@ -2,7 +2,7 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'bn' ? 'ltr' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=1280, user-scalable=yes">
+    
     <title>@yield('title') - {{ config('app.name', 'Pharmacy Management') }}</title>
 
     <!-- Fonts -->
@@ -39,6 +39,44 @@
         h1, h2, h3, h4 { color: #000; font-weight: 700; }
         table th { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
         table td { font-size: 16px; }
+    </style>
+    <!-- Fixed Desktop View Scaling -->
+    <meta name="viewport" content="width=1280, user-scalable=yes">
+    <!-- Google Fonts: Noto Sans Bengali, Roboto, Roboto Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-sans: "Roboto", "Noto Sans Bengali", sans-serif;
+            --font-bn: "Noto Sans Bengali", "Roboto", sans-serif;
+            --font-mono: "Roboto Mono", monospace;
+            --text-strong: #000000;
+            --text-main: #111827;
+        }
+        html, body {
+            min-width: 1200px;
+            font-family: var(--font-sans) !important;
+            color: var(--text-main) !important;
+            font-size: 16px;
+            line-height: 1.5;
+            background-color: #f9fafb;
+            -webkit-font-smoothing: antialiased;
+        }
+        :lang(bn), .font-bn, [lang="bn"] { font-family: var(--font-bn) !important; }
+        code, pre, .font-mono, .invoice-no, .code-text {
+            font-family: var(--font-mono) !important;
+            font-weight: 600;
+            color: #000000 !important;
+        }
+        h1, h2, h3, h4, h5, h6 { color: var(--text-strong) !important; font-weight: 700 !important; }
+        .text-gray-400, .text-gray-500, .text-gray-600, .text-muted { color: var(--text-main) !important; }
+        table th { font-size: 14px !important; font-weight: 700 !important; color: var(--text-strong) !important; text-transform: uppercase; letter-spacing: 0.03em; }
+        table td { font-size: 16px !important; font-weight: 500 !important; color: var(--text-main) !important; }
+        label, .form-label { font-size: 15px !important; font-weight: 700 !important; color: var(--text-strong) !important; }
+        input, select, textarea, .form-control { font-size: 16px !important; font-weight: 500 !important; color: var(--text-strong) !important; border-color: #6b7280 !important; }
+        nav a, .btn, button { font-weight: 600 !important; }
+        .container-fluid, .max-w-7xl { min-width: 1200px !important; max-width: 1280px !important; margin: 0 auto !important; }
     </style>
 </head>
 <body class="antialiased">
