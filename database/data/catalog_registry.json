@@ -39,6 +39,14 @@
       "added_in_last_step": 25,
       "skipped_duplicates": 0,
       "remaining_in_batch": 0
+    },
+    "C-06": {
+      "name": "ACI Limited",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -166,6 +174,31 @@
     "C-05|ors-op saline|oral rehydration salts|op-or-01",
     "C-05|cal-d-op|calcium carbonate + vitamin d3|op-cd-01",
     "C-05|b-complex-op|vitamin b complex|op-bc-01",
-    "C-05|zinc-op 20mg|zinc sulfate|op-zn-20"
+    "C-05|zinc-op 20mg|zinc sulfate|op-zn-20",
+    "C-06|ace 500mg (ac)|paracetamol|ac-500-01",
+    "C-06|ace plus (ac)|paracetamol + caffeine|ac-pls-01",
+    "C-06|ace xr 665mg|paracetamol|ac-xr-665",
+    "C-06|ace syrup 60ml|paracetamol|ac-syp-60",
+    "C-06|flugal 150mg|fluconazole|ac-fl-150",
+    "C-06|flugal 50mg|fluconazole|ac-fl-50",
+    "C-06|imotil 2mg|loperamide|ac-im-2",
+    "C-06|monas-ac 10mg|montelukast|ac-mn-10",
+    "C-06|fexo-ac 120mg|fexofenadine hydrochloride|ac-fx-120",
+    "C-06|omep-ac 20mg|omeprazole|ac-om-20",
+    "C-06|esomep-ac 20mg|esomeprazole|ac-es-20",
+    "C-06|azithro-ac 500mg|azithromycin|ac-az-500",
+    "C-06|cefix-ac 200mg|cefixime|ac-cf-200",
+    "C-06|metro-ac 400mg|metronidazole|ac-mt-400",
+    "C-06|cipro-ac 500mg|ciprofloxacin|ac-cp-500",
+    "C-06|amlo-ac 5mg|amlodipine|ac-am-5",
+    "C-06|losar-ac 50mg|losartan potassium|ac-ls-50",
+    "C-06|atorva-ac 10mg|atorvastatin|ac-at-10",
+    "C-06|ecosprin-ac 75mg|aspirin|ac-es-75",
+    "C-06|metformin-ac 500mg|metformin hydrochloride|ac-mf-500",
+    "C-06|domperi-ac 10mg|domperidone|ac-dm-10",
+    "C-06|ors-ac saline|oral rehydration salts|ac-or-01",
+    "C-06|cal-d-ac|calcium carbonate + vitamin d3|ac-cd-01",
+    "C-06|albend-ac 400mg|albendazole|ac-ab-400",
+    "C-06|zinc-ac 20mg|zinc sulfate|ac-zn-20"
   ]
 }
