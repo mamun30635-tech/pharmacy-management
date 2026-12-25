@@ -100,10 +100,10 @@
                         <!-- User Menu -->
                         <div class="text-gray-700 font-medium text-sm md:text-base border-l pl-4">
                             {{ auth()->user()->name ?? 'Admin User' }}
-    <a href="{{ route('profile.edit') }}" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold mr-1">প্রোফাইল</a>
+    <a href="{{ route('profile.edit') }}" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">প্রোফাইল</a>
     <form method="POST" action="{{ route('logout') }}" class="inline-block ml-2">
       @csrf
-      <button type="submit" class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
+      <button type="submit" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
         লগআউট
       </button>
     </form>
@@ -113,7 +113,7 @@
             </div>
 
             <!-- Lower Header: Horizontal Scrollable Menu -->
-            <nav class="bg-slate-800 text-white overflow-x-auto">
+            <nav class="bg-[#0b2e33] text-teal-50 overflow-x-auto border-b border-emerald-500/25 shadow-sm">
                 <div class="flex items-center h-12 px-4 md:px-8 space-x-6 md:space-x-8 whitespace-nowrap">
                     <a href="{{ route('dashboard') }}" class="text-sm font-semibold hover:text-blue-300 transition {{ request()->routeIs('dashboard') ? 'text-blue-400 border-b-2 border-blue-400' : '' }}">
                         {{ __('messages.dashboard') }}

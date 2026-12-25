@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680" width="1280" height="680">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="55%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="680" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="1110" cy="120" r="220" fill="#2dd4bf" opacity="0.12"/>
+  <circle cx="170" cy="590" r="250" fill="#f59e0b" opacity="0.10"/>
+
+  <!-- Cross emblem -->
+  <g transform="translate(565,125)">
+    <rect x="0" y="0" width="150" height="150" rx="34" fill="url(#cardGlow)" stroke="#99f6e4" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="60" y="28" width="30" height="94" rx="10" fill="#ffffff"/>
+    <rect x="28" y="60" width="94" height="30" rx="10" fill="#ffffff"/>
+  </g>
+
+  <text x="640" y="345" text-anchor="middle" fill="#ffffff" font-family="Noto Sans Bengali, sans-serif" font-size="44" font-weight="800">
+    PharmaPro
+  </text>
+  <text x="640" y="396" text-anchor="middle" fill="#ccfbf1" font-family="Noto Sans Bengali, sans-serif" font-size="22" font-weight="500">
+    ড্যাশবোর্ড স্বাগতম — সুপার অ্যাডমিন, অ্যাডমিন ও স্টাফ প্যানেল
+  </text>
+
+  <!-- Subtle capsule accent -->
+  <g transform="translate(520,445)">
+    <rect x="0" y="0" width="240" height="58" rx="29" fill="#042f2e" fill-opacity="0.55" stroke="#5eead4" stroke-opacity="0.4"/>
+    <rect x="10" y="10" width="110" height="38" rx="19" fill="#14b8a6"/>
+    <text x="175" y="36" text-anchor="middle" fill="#fef3c7" font-family="Roboto Mono, monospace" font-size="16" font-weight="600">2026</text>
+  </g>
+</svg>
