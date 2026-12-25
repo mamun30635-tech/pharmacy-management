@@ -24,10 +24,12 @@ Route::resource('suppliers', \App\Http\Controllers\SupplierController::class);
 // Medicines (Complete CRUD)
 Route::resource('medicines', \App\Http\Controllers\MedicineController::class);
 
-// Prescriptions (Placeholder)
-Route::get('/prescriptions', function () {
-    return view('prescriptions.index');
-})->name('prescriptions.index');
+// Prescriptions (Full CRUD)
+Route::resource('prescriptions', \App\Http\Controllers\PrescriptionController::class);
+
+// Customers / Patients (Full CRUD & Search)
+Route::get('/customers/search', [\App\Http\Controllers\CustomerController::class, 'search'])->name('customers.search');
+Route::resource('customers', \App\Http\Controllers\CustomerController::class);
 
 // Reports (Placeholder)
 Route::get('/reports', function () {

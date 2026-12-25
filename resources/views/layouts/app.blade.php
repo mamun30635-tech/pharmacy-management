@@ -2,9 +2,9 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ app()->getLocale() == 'bn' ? 'ltr' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=1280, user-scalable=yes">
     <title>@yield('title') - {{ config('app.name', 'Pharmacy Management') }}</title>
-    
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,9 @@
         body {
             font-family: 'Inter', 'Hind Siliguri', sans-serif;
             background-color: #f3f4f6;
+            min-width: 1200px;
+            font-size: 16px;
+            color: #111827;
         }
         /* High Contrast & Large Text for Pharmacy Environment */
         .btn-primary {
@@ -24,6 +27,18 @@
             font-size: 1.1rem;
         }
         .text-pharmacy-dark { color: #111827; }
+
+        /* Fixed Desktop View Scaling */
+        .container-fluid {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Typography Scale */
+        h1, h2, h3, h4 { color: #000; font-weight: 700; }
+        table th { font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+        table td { font-size: 16px; }
     </style>
 </head>
 <body class="antialiased">

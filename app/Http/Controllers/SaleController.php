@@ -29,11 +29,12 @@ class SaleController extends Controller
         $medicines = Medicine::where('status', true)
             ->where(function($query) use ($term) {
                 $query->where('name', 'like', "%{$term}%")
-                      ->orWhere('generic_name', 'like', "%{$term}%");
+                      ->orWhere('generic_name', 'like', "%{$term}%")
+                      ->orWhere('code', 'like', "%{$term}%");
             })
             ->where('stock_qty', '>', 0)
             ->limit(10)
-            ->get(['id', 'name', 'strength', 'generic_name', 'sale_price', 'stock_qty']);
+            ->get(['id', 'name', 'strength', 'generic_name', 'sale_price', 'stock_qty', 'code']);
 
         return response()->json($medicines);
     }
@@ -41,6 +42,8 @@ class SaleController extends Controller
     public function store(Request $request)
     {
         $request->validate([
+            'customer_id' => 'nullable|exists:customers,id',
+            'prescription_id' => 'nullable|exists:prescriptions,id',
             'customer_name' => 'nullable|string|max:255',
             'customer_phone' => 'nullable|string|max:20',
             'items' => 'required|array|min:1',
@@ -83,6 +86,8 @@ class SaleController extends Controller
                 $sale = Sale::create([
                     'invoice_no' => 'INV-' . strtoupper(Str::random(8)),
                     'user_id' => auth()->id(),
+                    'customer_id' => $request->customer_id,
+                    'prescription_id' => $request->prescription_id,
                     'customer_name' => $request->customer_name ?? 'Walk-in Customer',
                     'customer_phone' => $request->customer_phone,
                     'subtotal' => $subtotal,
