@@ -40,3 +40,10 @@ Route::get('/reports', function () {
 Route::get('/sales/pos', [\App\Http\Controllers\SaleController::class, 'create'])->name('sales.pos');
 Route::get('/sales/search-medicines', [\App\Http\Controllers\SaleController::class, 'searchMedicines']);
 Route::resource('sales', \App\Http\Controllers\SaleController::class);
+
+
+// Customers & Patients Module
+Route::middleware(["auth"])->group(function () {
+    Route::resource("customers", CustomerController::class)->except(["create", "show", "edit"]);
+    Route::resource("patients", PatientController::class)->except(["create", "show", "edit"]);
+});
