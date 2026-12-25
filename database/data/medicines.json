@@ -10,7 +10,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "SQ-NP-500",
     "sale_price": 1.2,
-    "stock_qty": 600
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0002",
@@ -23,7 +23,7 @@
     "generic_name": "Paracetamol + Caffeine",
     "batch_no": "SQ-NP-EX",
     "sale_price": 2.5,
-    "stock_qty": 400
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0003",
@@ -36,7 +36,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "SQ-NP-665",
     "sale_price": 2.5,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0004",
@@ -49,7 +49,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "SQ-NP-SYP",
     "sale_price": 35,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0005",
@@ -62,7 +62,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "SQ-NP-DRP",
     "sale_price": 25,
-    "stock_qty": 120
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0006",
@@ -75,7 +75,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "SQ-SC-20",
     "sale_price": 7,
-    "stock_qty": 450
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0007",
@@ -88,7 +88,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "SQ-SC-M20",
     "sale_price": 9,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0008",
@@ -101,7 +101,7 @@
     "generic_name": "Ranitidine",
     "batch_no": "SQ-NR-150",
     "sale_price": 2,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0009",
@@ -114,7 +114,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "SQ-FM-400",
     "sale_price": 1.5,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0010",
@@ -127,7 +127,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "SQ-FM-SYP",
     "sale_price": 45,
-    "stock_qty": 120
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0011",
@@ -140,7 +140,7 @@
     "generic_name": "Ciprofloxacin",
     "batch_no": "SQ-CP-500",
     "sale_price": 15,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0012",
@@ -153,7 +153,7 @@
     "generic_name": "Amoxicillin",
     "batch_no": "SQ-TC-500",
     "sale_price": 8,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0013",
@@ -166,7 +166,7 @@
     "generic_name": "Cefuroxime",
     "batch_no": "SQ-CX-500",
     "sale_price": 45,
-    "stock_qty": 120
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0014",
@@ -179,7 +179,7 @@
     "generic_name": "Cetirizine Dihydrochloride",
     "batch_no": "SQ-AL-10",
     "sale_price": 3,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0015",
@@ -192,7 +192,7 @@
     "generic_name": "Metformin Hydrochloride",
     "batch_no": "SQ-CM-500",
     "sale_price": 4,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0016",
@@ -205,7 +205,7 @@
     "generic_name": "Metformin XR",
     "batch_no": "SQ-CM-XR",
     "sale_price": 6,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0017",
@@ -218,7 +218,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "SQ-AM-5",
     "sale_price": 6,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0018",
@@ -231,7 +231,7 @@
     "generic_name": "Losartan Potassium",
     "batch_no": "SQ-LS-50",
     "sale_price": 8,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0019",
@@ -244,7 +244,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "SQ-AT-10",
     "sale_price": 10,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0020",
@@ -257,7 +257,7 @@
     "generic_name": "Aspirin",
     "batch_no": "SQ-ES-75",
     "sale_price": 1,
-    "stock_qty": 400
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0021",
@@ -270,7 +270,7 @@
     "generic_name": "Vitamin B Complex + Zinc",
     "batch_no": "SQ-BC-G",
     "sale_price": 2.5,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0022",
@@ -283,7 +283,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "SQ-CD-TAB",
     "sale_price": 8,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0023",
@@ -296,7 +296,7 @@
     "generic_name": "Oral Rehydration Salts",
     "batch_no": "SQ-OR-N",
     "sale_price": 6,
-    "stock_qty": 800
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0024",
@@ -309,7 +309,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "SQ-ZT-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "SQ-0025",
@@ -322,7 +322,7 @@
     "generic_name": "Zinc Sulfate",
     "batch_no": "SQ-ZN-20",
     "sale_price": 3,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0001",
@@ -335,7 +335,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "BX-RS-500",
     "sale_price": 1,
-    "stock_qty": 400
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0002",
@@ -348,7 +348,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "BX-NC-20",
     "sale_price": 6.5,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0003",
@@ -361,7 +361,7 @@
     "generic_name": "Ketotifen",
     "batch_no": "BX-TF-1",
     "sale_price": 6,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0004",
@@ -374,7 +374,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "BX-AZ-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0005",
@@ -387,7 +387,7 @@
     "generic_name": "Cefixime",
     "batch_no": "BX-CF-200",
     "sale_price": 35,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0006",
@@ -400,7 +400,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "BX-FG-400",
     "sale_price": 1.8,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0007",
@@ -413,7 +413,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "BX-AD-5",
     "sale_price": 6,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0008",
@@ -426,7 +426,7 @@
     "generic_name": "Losartan Potassium",
     "batch_no": "BX-LS-50",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0009",
@@ -439,7 +439,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "BX-AT-10",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0010",
@@ -452,7 +452,7 @@
     "generic_name": "Aspirin",
     "batch_no": "BX-ES-75",
     "sale_price": 1,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0011",
@@ -465,7 +465,7 @@
     "generic_name": "Clopidogrel",
     "batch_no": "BX-CL-75",
     "sale_price": 14,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0012",
@@ -478,7 +478,7 @@
     "generic_name": "Metformin Hydrochloride",
     "batch_no": "BX-MF-500",
     "sale_price": 4,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0013",
@@ -491,7 +491,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "BX-FX-120",
     "sale_price": 9,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0014",
@@ -504,7 +504,7 @@
     "generic_name": "Montelukast",
     "batch_no": "BX-MN-10",
     "sale_price": 17,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0015",
@@ -517,7 +517,7 @@
     "generic_name": "Pantoprazole",
     "batch_no": "BX-PT-20",
     "sale_price": 7,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0016",
@@ -530,7 +530,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "BX-ES-20",
     "sale_price": 7,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0017",
@@ -543,7 +543,7 @@
     "generic_name": "Ciprofloxacin",
     "batch_no": "BX-CP-500",
     "sale_price": 15,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0018",
@@ -556,7 +556,7 @@
     "generic_name": "Amoxicillin",
     "batch_no": "BX-AX-500",
     "sale_price": 8,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0019",
@@ -569,7 +569,7 @@
     "generic_name": "Diclofenac Sodium",
     "batch_no": "BX-DF-50",
     "sale_price": 2,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0020",
@@ -582,7 +582,7 @@
     "generic_name": "Domperidone",
     "batch_no": "BX-DM-10",
     "sale_price": 3,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0021",
@@ -595,7 +595,7 @@
     "generic_name": "Oral Rehydration Salts",
     "batch_no": "BX-OR-01",
     "sale_price": 6,
-    "stock_qty": 500
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0022",
@@ -608,7 +608,7 @@
     "generic_name": "Vitamin B Complex",
     "batch_no": "BX-BC-01",
     "sale_price": 2.5,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0023",
@@ -621,7 +621,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "BX-CD-01",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0024",
@@ -634,7 +634,7 @@
     "generic_name": "Albendazole",
     "batch_no": "BX-AB-400",
     "sale_price": 12,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "BX-0025",
@@ -647,7 +647,7 @@
     "generic_name": "Zinc Sulfate",
     "batch_no": "BX-ZN-20",
     "sale_price": 3,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0001",
@@ -660,7 +660,7 @@
     "generic_name": "Pantoprazole",
     "batch_no": "IN-PT-20",
     "sale_price": 7,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0002",
@@ -673,7 +673,7 @@
     "generic_name": "Pantoprazole",
     "batch_no": "IN-PT-40",
     "sale_price": 11,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0003",
@@ -686,7 +686,7 @@
     "generic_name": "Pantoprazole",
     "batch_no": "IN-PT-IV",
     "sale_price": 110,
-    "stock_qty": 80
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0004",
@@ -699,7 +699,7 @@
     "generic_name": "Losartan Potassium",
     "batch_no": "IN-OS-50",
     "sale_price": 8,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0005",
@@ -712,7 +712,7 @@
     "generic_name": "Losartan + Hydrochlorothiazide",
     "batch_no": "IN-OSP-50",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0006",
@@ -725,7 +725,7 @@
     "generic_name": "Rosuvastatin",
     "batch_no": "IN-RR-10",
     "sale_price": 14,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0007",
@@ -738,7 +738,7 @@
     "generic_name": "Rosuvastatin",
     "batch_no": "IN-RR-20",
     "sale_price": 22,
-    "stock_qty": 120
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0008",
@@ -751,7 +751,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "IN-AZ-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0009",
@@ -764,7 +764,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "IN-AM-400",
     "sale_price": 1.8,
-    "stock_qty": 400
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0010",
@@ -777,7 +777,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "IN-AM-SYP",
     "sale_price": 45,
-    "stock_qty": 120
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0011",
@@ -790,7 +790,7 @@
     "generic_name": "Cefixime",
     "batch_no": "IN-CF-200",
     "sale_price": 35,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0012",
@@ -803,7 +803,7 @@
     "generic_name": "Cefixime",
     "batch_no": "IN-CF-400",
     "sale_price": 55,
-    "stock_qty": 100
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0013",
@@ -816,7 +816,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "IN-FS-500",
     "sale_price": 1.2,
-    "stock_qty": 450
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0014",
@@ -829,7 +829,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "IN-FS-665",
     "sale_price": 2.5,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0015",
@@ -842,7 +842,7 @@
     "generic_name": "Montelukast",
     "batch_no": "IN-MC-10",
     "sale_price": 16,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0016",
@@ -855,7 +855,7 @@
     "generic_name": "Montelukast",
     "batch_no": "IN-MC-5",
     "sale_price": 9,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0017",
@@ -868,7 +868,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "IN-FF-120",
     "sale_price": 9,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0018",
@@ -881,7 +881,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "IN-FF-180",
     "sale_price": 14,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0019",
@@ -894,7 +894,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "IN-ES-20",
     "sale_price": 7,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0020",
@@ -907,7 +907,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "IN-ES-40",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0021",
@@ -920,7 +920,7 @@
     "generic_name": "Domperidone",
     "batch_no": "IN-OM-10",
     "sale_price": 3.5,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0022",
@@ -933,7 +933,7 @@
     "generic_name": "Clonazepam",
     "batch_no": "IN-CZ-05",
     "sale_price": 4,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0023",
@@ -946,7 +946,7 @@
     "generic_name": "Clopidogrel",
     "batch_no": "IN-CL-75",
     "sale_price": 14,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0024",
@@ -959,7 +959,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "IN-CD-01",
     "sale_price": 8,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "IN-0025",
@@ -972,7 +972,7 @@
     "generic_name": "Multivitamin + Multiminerals",
     "batch_no": "IN-RC-01",
     "sale_price": 9,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0001",
@@ -985,7 +985,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "RN-MP-20",
     "sale_price": 7,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0002",
@@ -998,7 +998,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "RN-MP-40",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0003",
@@ -1011,7 +1011,7 @@
     "generic_name": "Ketorolac Tromethamine",
     "batch_no": "RN-RL-10",
     "sale_price": 22,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0004",
@@ -1024,7 +1024,7 @@
     "generic_name": "Ketorolac Tromethamine",
     "batch_no": "RN-RL-INJ",
     "sale_price": 45,
-    "stock_qty": 100
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0005",
@@ -1037,7 +1037,7 @@
     "generic_name": "Cefuroxime",
     "batch_no": "RN-CF-500",
     "sale_price": 45,
-    "stock_qty": 140
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0006",
@@ -1050,7 +1050,7 @@
     "generic_name": "Cefuroxime",
     "batch_no": "RN-CF-250",
     "sale_price": 30,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0007",
@@ -1063,7 +1063,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "RN-FN-120",
     "sale_price": 9,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0008",
@@ -1076,7 +1076,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "RN-FN-180",
     "sale_price": 14,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0009",
@@ -1089,7 +1089,7 @@
     "generic_name": "Levofloxacin",
     "batch_no": "RN-XF-500",
     "sale_price": 16,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0010",
@@ -1102,7 +1102,7 @@
     "generic_name": "Tiemonium Methylsulphate",
     "batch_no": "RN-AG-50",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0011",
@@ -1115,7 +1115,7 @@
     "generic_name": "Tiemonium Methylsulphate",
     "batch_no": "RN-AG-SYP",
     "sale_price": 65,
-    "stock_qty": 110
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0012",
@@ -1128,7 +1128,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "RN-MP-M20",
     "sale_price": 9.5,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0013",
@@ -1141,7 +1141,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "RN-CB-D",
     "sale_price": 8,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0014",
@@ -1154,7 +1154,7 @@
     "generic_name": "Calcium + Vitamin D3",
     "batch_no": "RN-CB-DX",
     "sale_price": 11,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0015",
@@ -1167,7 +1167,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "RN-NM-5",
     "sale_price": 6,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0016",
@@ -1180,7 +1180,7 @@
     "generic_name": "Amlodipine + Atenolol",
     "batch_no": "RN-NMP-550",
     "sale_price": 9,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0017",
@@ -1193,7 +1193,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "RN-TV-5",
     "sale_price": 6,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0018",
@@ -1206,7 +1206,7 @@
     "generic_name": "Amoxicillin",
     "batch_no": "RN-RM-500",
     "sale_price": 8,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0019",
@@ -1219,7 +1219,7 @@
     "generic_name": "Loratadine",
     "batch_no": "RN-OD-10",
     "sale_price": 4,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0020",
@@ -1232,7 +1232,7 @@
     "generic_name": "Salbutamol",
     "batch_no": "RN-AS-2",
     "sale_price": 1.5,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0021",
@@ -1245,7 +1245,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "RN-RV-10",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0022",
@@ -1258,7 +1258,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "RN-RV-20",
     "sale_price": 18,
-    "stock_qty": 140
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0023",
@@ -1271,7 +1271,7 @@
     "generic_name": "Clopidogrel",
     "batch_no": "RN-CL-75",
     "sale_price": 14,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0024",
@@ -1284,7 +1284,7 @@
     "generic_name": "Oral Rehydration Salts",
     "batch_no": "RN-RS-01",
     "sale_price": 6,
-    "stock_qty": 500
+    "stock_qty": 0
   },
   {
     "catalog_serial": "RN-0025",
@@ -1297,7 +1297,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "RN-ZX-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0001",
@@ -1310,7 +1310,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "OP-PR-500",
     "sale_price": 1,
-    "stock_qty": 400
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0002",
@@ -1323,7 +1323,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "OP-PR-SYP",
     "sale_price": 32,
-    "stock_qty": 140
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0003",
@@ -1336,7 +1336,7 @@
     "generic_name": "Naproxen",
     "batch_no": "OP-PN-500",
     "sale_price": 12,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0004",
@@ -1349,7 +1349,7 @@
     "generic_name": "Naproxen + Esomeprazole",
     "batch_no": "OP-PNP-01",
     "sale_price": 16,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0005",
@@ -1362,7 +1362,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "OP-OP-20",
     "sale_price": 6.5,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0006",
@@ -1375,7 +1375,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "OP-OP-40",
     "sale_price": 9.5,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0007",
@@ -1388,7 +1388,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "OP-OZ-20",
     "sale_price": 7,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0008",
@@ -1401,7 +1401,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "OP-AZ-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0009",
@@ -1414,7 +1414,7 @@
     "generic_name": "Ciprofloxacin",
     "batch_no": "OP-CP-500",
     "sale_price": 15,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0010",
@@ -1427,7 +1427,7 @@
     "generic_name": "Cefixime",
     "batch_no": "OP-CF-200",
     "sale_price": 35,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0011",
@@ -1440,7 +1440,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "OP-MT-400",
     "sale_price": 1.8,
-    "stock_qty": 320
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0012",
@@ -1453,7 +1453,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "OP-FX-120",
     "sale_price": 9,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0013",
@@ -1466,7 +1466,7 @@
     "generic_name": "Montelukast",
     "batch_no": "OP-MN-10",
     "sale_price": 16.5,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0014",
@@ -1479,7 +1479,7 @@
     "generic_name": "Cetirizine Dihydrochloride",
     "batch_no": "OP-CT-10",
     "sale_price": 3,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0015",
@@ -1492,7 +1492,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "OP-AM-5",
     "sale_price": 6,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0016",
@@ -1505,7 +1505,7 @@
     "generic_name": "Losartan Potassium",
     "batch_no": "OP-LS-50",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0017",
@@ -1518,7 +1518,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "OP-AT-10",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0018",
@@ -1531,7 +1531,7 @@
     "generic_name": "Aspirin",
     "batch_no": "OP-ES-75",
     "sale_price": 1,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0019",
@@ -1544,7 +1544,7 @@
     "generic_name": "Clopidogrel",
     "batch_no": "OP-CL-75",
     "sale_price": 14,
-    "stock_qty": 170
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0020",
@@ -1557,7 +1557,7 @@
     "generic_name": "Metformin Hydrochloride",
     "batch_no": "OP-MF-500",
     "sale_price": 4,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0021",
@@ -1570,7 +1570,7 @@
     "generic_name": "Domperidone",
     "batch_no": "OP-DM-10",
     "sale_price": 3,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0022",
@@ -1583,7 +1583,7 @@
     "generic_name": "Oral Rehydration Salts",
     "batch_no": "OP-OR-01",
     "sale_price": 6,
-    "stock_qty": 500
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0023",
@@ -1596,7 +1596,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "OP-CD-01",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0024",
@@ -1609,7 +1609,7 @@
     "generic_name": "Vitamin B Complex",
     "batch_no": "OP-BC-01",
     "sale_price": 2.5,
-    "stock_qty": 250
+    "stock_qty": 0
   },
   {
     "catalog_serial": "OP-0025",
@@ -1622,7 +1622,7 @@
     "generic_name": "Zinc Sulfate",
     "batch_no": "OP-ZN-20",
     "sale_price": 3,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0001",
@@ -1635,7 +1635,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "AC-500-01",
     "sale_price": 1,
-    "stock_qty": 500
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0002",
@@ -1648,7 +1648,7 @@
     "generic_name": "Paracetamol + Caffeine",
     "batch_no": "AC-PLS-01",
     "sale_price": 2.2,
-    "stock_qty": 350
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0003",
@@ -1661,7 +1661,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "AC-XR-665",
     "sale_price": 2.4,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0004",
@@ -1674,7 +1674,7 @@
     "generic_name": "Paracetamol",
     "batch_no": "AC-SYP-60",
     "sale_price": 32,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0005",
@@ -1687,7 +1687,7 @@
     "generic_name": "Fluconazole",
     "batch_no": "AC-FL-150",
     "sale_price": 35,
-    "stock_qty": 140
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0006",
@@ -1700,7 +1700,7 @@
     "generic_name": "Fluconazole",
     "batch_no": "AC-FL-50",
     "sale_price": 16,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0007",
@@ -1713,7 +1713,7 @@
     "generic_name": "Loperamide",
     "batch_no": "AC-IM-2",
     "sale_price": 2.5,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0008",
@@ -1726,7 +1726,7 @@
     "generic_name": "Montelukast",
     "batch_no": "AC-MN-10",
     "sale_price": 16.5,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0009",
@@ -1739,7 +1739,7 @@
     "generic_name": "Fexofenadine Hydrochloride",
     "batch_no": "AC-FX-120",
     "sale_price": 9,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0010",
@@ -1752,7 +1752,7 @@
     "generic_name": "Omeprazole",
     "batch_no": "AC-OM-20",
     "sale_price": 6.5,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0011",
@@ -1765,7 +1765,7 @@
     "generic_name": "Esomeprazole",
     "batch_no": "AC-ES-20",
     "sale_price": 7,
-    "stock_qty": 260
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0012",
@@ -1778,7 +1778,7 @@
     "generic_name": "Azithromycin",
     "batch_no": "AC-AZ-500",
     "sale_price": 35,
-    "stock_qty": 180
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0013",
@@ -1791,7 +1791,7 @@
     "generic_name": "Cefixime",
     "batch_no": "AC-CF-200",
     "sale_price": 35,
-    "stock_qty": 150
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0014",
@@ -1804,7 +1804,7 @@
     "generic_name": "Metronidazole",
     "batch_no": "AC-MT-400",
     "sale_price": 1.8,
-    "stock_qty": 320
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0015",
@@ -1817,7 +1817,7 @@
     "generic_name": "Ciprofloxacin",
     "batch_no": "AC-CP-500",
     "sale_price": 15,
-    "stock_qty": 160
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0016",
@@ -1830,7 +1830,7 @@
     "generic_name": "Amlodipine",
     "batch_no": "AC-AM-5",
     "sale_price": 6,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0017",
@@ -1843,7 +1843,7 @@
     "generic_name": "Losartan Potassium",
     "batch_no": "AC-LS-50",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0018",
@@ -1856,7 +1856,7 @@
     "generic_name": "Atorvastatin",
     "batch_no": "AC-AT-10",
     "sale_price": 10,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0019",
@@ -1869,7 +1869,7 @@
     "generic_name": "Aspirin",
     "batch_no": "AC-ES-75",
     "sale_price": 1,
-    "stock_qty": 300
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0020",
@@ -1882,7 +1882,7 @@
     "generic_name": "Metformin Hydrochloride",
     "batch_no": "AC-MF-500",
     "sale_price": 4,
-    "stock_qty": 240
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0021",
@@ -1895,7 +1895,7 @@
     "generic_name": "Domperidone",
     "batch_no": "AC-DM-10",
     "sale_price": 3,
-    "stock_qty": 280
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0022",
@@ -1908,7 +1908,7 @@
     "generic_name": "Oral Rehydration Salts",
     "batch_no": "AC-OR-01",
     "sale_price": 6,
-    "stock_qty": 500
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0023",
@@ -1921,7 +1921,7 @@
     "generic_name": "Calcium Carbonate + Vitamin D3",
     "batch_no": "AC-CD-01",
     "sale_price": 8,
-    "stock_qty": 220
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0024",
@@ -1934,7 +1934,7 @@
     "generic_name": "Albendazole",
     "batch_no": "AC-AB-400",
     "sale_price": 12,
-    "stock_qty": 200
+    "stock_qty": 0
   },
   {
     "catalog_serial": "AC-0025",
@@ -1947,6 +1947,331 @@
     "generic_name": "Zinc Sulfate",
     "batch_no": "AC-ZN-20",
     "sale_price": 3,
-    "stock_qty": 240
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0001",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|tofen-eq ketotifen 1mg (sk)|ketotifen|sk-kt-1",
+    "name": "Tofen-eq Ketotifen 1mg (SK)",
+    "name_bn": "কেটোটিফেন ১ মিগ্রা (এসকেএফ)",
+    "name_en": "Ketotifen 1mg",
+    "generic_name": "Ketotifen",
+    "batch_no": "SK-KT-1",
+    "sale_price": 6,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0002",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|losectil 20mg (sk)|omeprazole|sk-lt-20",
+    "name": "Losectil 20mg (SK)",
+    "name_bn": "লুসেকটিল ২০ মিগ্রা (এসকেএফ)",
+    "name_en": "Losectil 20mg",
+    "generic_name": "Omeprazole",
+    "batch_no": "SK-LT-20",
+    "sale_price": 6.5,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0003",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|losectil 40mg (sk)|omeprazole|sk-lt-40",
+    "name": "Losectil 40mg (SK)",
+    "name_bn": "লুসেকটিল ৪০ মিগ্রা (এসকেএফ)",
+    "name_en": "Losectil 40mg",
+    "generic_name": "Omeprazole",
+    "batch_no": "SK-LT-40",
+    "sale_price": 9.5,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0004",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|xinc-eq zinc 20mg (sk)|zinc sulfate|sk-zn-20",
+    "name": "Xinc-eq Zinc 20mg (SK)",
+    "name_bn": "জিংক ২০ মিগ্রা (এসকেএফ)",
+    "name_en": "Zinc 20mg",
+    "generic_name": "Zinc Sulfate",
+    "batch_no": "SK-ZN-20",
+    "sale_price": 3,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0005",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|azithro-sk 500mg|azithromycin|sk-az-500",
+    "name": "Azithro-SK 500mg",
+    "name_bn": "অ্যাজিথ্রো-এসকে ৫০০ মিগ্রা",
+    "name_en": "Azithro-SK 500mg",
+    "generic_name": "Azithromycin",
+    "batch_no": "SK-AZ-500",
+    "sale_price": 35,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0006",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|cefix-sk 200mg|cefixime|sk-cf-200",
+    "name": "Cefix-SK 200mg",
+    "name_bn": "সেফিক্স-এসকে ২০০ মিগ্রা",
+    "name_en": "Cefix-SK 200mg",
+    "generic_name": "Cefixime",
+    "batch_no": "SK-CF-200",
+    "sale_price": 35,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0007",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|cipro-sk 500mg|ciprofloxacin|sk-cp-500",
+    "name": "Cipro-SK 500mg",
+    "name_bn": "সিপ্রো-এসকে ৫০০ মিগ্রা",
+    "name_en": "Cipro-SK 500mg",
+    "generic_name": "Ciprofloxacin",
+    "batch_no": "SK-CP-500",
+    "sale_price": 15,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0008",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|metro-sk 400mg|metronidazole|sk-mt-400",
+    "name": "Metro-SK 400mg",
+    "name_bn": "মেট্রো-এসকে ৪০০ মিগ্রা",
+    "name_en": "Metro-SK 400mg",
+    "generic_name": "Metronidazole",
+    "batch_no": "SK-MT-400",
+    "sale_price": 1.8,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0009",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|napa-eq paracetamol 500mg (sk)|paracetamol|sk-pr-500",
+    "name": "Napa-eq Paracetamol 500mg (SK)",
+    "name_bn": "প্যারাসিটামল ৫০০ মিগ্রা (এসকেএফ)",
+    "name_en": "Paracetamol 500mg",
+    "generic_name": "Paracetamol",
+    "batch_no": "SK-PR-500",
+    "sale_price": 1.1,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0010",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|fexo-sk 120mg|fexofenadine hydrochloride|sk-fx-120",
+    "name": "Fexo-SK 120mg",
+    "name_bn": "ফেক্সো-এসকে ১২০ মিগ্রা",
+    "name_en": "Fexo-SK 120mg",
+    "generic_name": "Fexofenadine Hydrochloride",
+    "batch_no": "SK-FX-120",
+    "sale_price": 9,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0011",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|monas-sk 10mg|montelukast|sk-mn-10",
+    "name": "Monas-SK 10mg",
+    "name_bn": "মোনাস-এসকে ১০ মিগ্রা",
+    "name_en": "Monas-SK 10mg",
+    "generic_name": "Montelukast",
+    "batch_no": "SK-MN-10",
+    "sale_price": 16.5,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0012",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|esomep-sk 20mg|esomeprazole|sk-es-20",
+    "name": "Esomep-SK 20mg",
+    "name_bn": "এসোমেপ-এসকে ২০ মিগ্রা",
+    "name_en": "Esomep-SK 20mg",
+    "generic_name": "Esomeprazole",
+    "batch_no": "SK-ES-20",
+    "sale_price": 7,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0013",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|pantop-sk 20mg|pantoprazole|sk-pt-20",
+    "name": "Pantop-SK 20mg",
+    "name_bn": "প্যান্টোপ-এসকে ২০ মিগ্রা",
+    "name_en": "Pantop-SK 20mg",
+    "generic_name": "Pantoprazole",
+    "batch_no": "SK-PT-20",
+    "sale_price": 7,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0014",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|amlo-sk 5mg|amlodipine|sk-am-5",
+    "name": "Amlo-SK 5mg",
+    "name_bn": "অ্যামলো-এসকে ৫ মিগ্রা",
+    "name_en": "Amlo-SK 5mg",
+    "generic_name": "Amlodipine",
+    "batch_no": "SK-AM-5",
+    "sale_price": 6,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0015",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|losar-sk 50mg|losartan potassium|sk-ls-50",
+    "name": "Losar-SK 50mg",
+    "name_bn": "লোসার-এসকে ৫০ মিগ্রা",
+    "name_en": "Losar-SK 50mg",
+    "generic_name": "Losartan Potassium",
+    "batch_no": "SK-LS-50",
+    "sale_price": 8,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0016",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|atorva-sk 10mg|atorvastatin|sk-at-10",
+    "name": "Atorva-SK 10mg",
+    "name_bn": "অ্যাটরভা-এসকে ১০ মিগ্রা",
+    "name_en": "Atorva-SK 10mg",
+    "generic_name": "Atorvastatin",
+    "batch_no": "SK-AT-10",
+    "sale_price": 10,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0017",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|ecosprin-sk 75mg|aspirin|sk-es-75",
+    "name": "Ecosprin-SK 75mg",
+    "name_bn": "ইকোস্প্রিন-এসকে ৭৫ মিগ্রা",
+    "name_en": "Ecosprin-SK 75mg",
+    "generic_name": "Aspirin",
+    "batch_no": "SK-ES-75",
+    "sale_price": 1,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0018",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|clopid-sk 75mg|clopidogrel|sk-cl-75",
+    "name": "Clopid-SK 75mg",
+    "name_bn": "ক্লোপিড-এসকে ৭৫ মিগ্রা",
+    "name_en": "Clopid-SK 75mg",
+    "generic_name": "Clopidogrel",
+    "batch_no": "SK-CL-75",
+    "sale_price": 14,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0019",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|metformin-sk 500mg|metformin hydrochloride|sk-mf-500",
+    "name": "Metformin-SK 500mg",
+    "name_bn": "মেটফরমিন-এসকে ৫০০ মিগ্রা",
+    "name_en": "Metformin-SK 500mg",
+    "generic_name": "Metformin Hydrochloride",
+    "batch_no": "SK-MF-500",
+    "sale_price": 4,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0020",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|domperi-sk 10mg|domperidone|sk-dm-10",
+    "name": "Domperi-SK 10mg",
+    "name_bn": "ডমপেরি-এসকে ১০ মিগ্রা",
+    "name_en": "Domperi-SK 10mg",
+    "generic_name": "Domperidone",
+    "batch_no": "SK-DM-10",
+    "sale_price": 3,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0021",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|ors-sk saline|oral rehydration salts|sk-or-01",
+    "name": "ORS-SK Saline",
+    "name_bn": "ওআরএস-এসকে স্যালাইন",
+    "name_en": "ORS-SK Saline",
+    "generic_name": "Oral Rehydration Salts",
+    "batch_no": "SK-OR-01",
+    "sale_price": 6,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0022",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|cal-d-sk|calcium carbonate + vitamin d3|sk-cd-01",
+    "name": "Cal-D-SK",
+    "name_bn": "ক্যাল-ডি-এসকে",
+    "name_en": "Cal-D-SK",
+    "generic_name": "Calcium Carbonate + Vitamin D3",
+    "batch_no": "SK-CD-01",
+    "sale_price": 8,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0023",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|b-complex-sk|vitamin b complex|sk-bc-01",
+    "name": "B-Complex-SK",
+    "name_bn": "বি-কমপ্লেক্স-এসকে",
+    "name_en": "B-Complex-SK",
+    "generic_name": "Vitamin B Complex",
+    "batch_no": "SK-BC-01",
+    "sale_price": 2.5,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0024",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|albend-sk 400mg|albendazole|sk-ab-400",
+    "name": "Albend-SK 400mg",
+    "name_bn": "অ্যালবেন্ড-এসকে ৪০০ মিগ্রা",
+    "name_en": "Albend-SK 400mg",
+    "generic_name": "Albendazole",
+    "batch_no": "SK-AB-400",
+    "sale_price": 12,
+    "stock_qty": 0
+  },
+  {
+    "catalog_serial": "SK-0025",
+    "company_id": "C-07",
+    "company_name": "Eskayef Pharmaceuticals Ltd.",
+    "catalog_key": "C-07|amoxi-sk 500mg|amoxicillin|sk-ax-500",
+    "name": "Amoxi-SK 500mg",
+    "name_bn": "অ্যামোক্সি-এসকে ৫০০ মিগ্রা",
+    "name_en": "Amoxi-SK 500mg",
+    "generic_name": "Amoxicillin",
+    "batch_no": "SK-AX-500",
+    "sale_price": 8,
+    "stock_qty": 0
   }
 ]

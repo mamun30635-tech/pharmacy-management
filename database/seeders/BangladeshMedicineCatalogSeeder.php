@@ -46,7 +46,7 @@ class BangladeshMedicineCatalogSeeder extends Seeder
             $name = (string) $item['name'];
             $batch = (string) ($item['batch_no'] ?? 'AUTO-BATCH');
             $salePrice = (float) ($item['sale_price'] ?? 0);
-            $stockQty = (int) ($item['stock_qty'] ?? 0);
+            $stockQty = 0;
 
             $data = [];
             if ($hasCol('name')) $data['name'] = $name;

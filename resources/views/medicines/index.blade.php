@@ -352,7 +352,7 @@
       sigText.textContent = diff > 0 ? 'নতুন আপডেট: +' + diff + ' মেডিসিন বেড়েছে' : 'ক্যাটালগ আপডেট সক্রিয়';
     }
     if (sigMeta) {
-      sigMeta.textContent = 'সর্বশেষ ব্যাচ সংকেত: C-06 (ACI) | ডুপ্লিকেট সুরক্ষিত';
+      sigMeta.textContent = 'সর্বশেষ ব্যাচ সংকেত: C-07 (Eskayef) | ডুপ্লিকেট সুরক্ষিত';
     }
     if (sigCount) {
       sigCount.textContent = 'মোট: ' + totalShown;

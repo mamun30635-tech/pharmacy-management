@@ -47,6 +47,14 @@
       "added_in_last_step": 25,
       "skipped_duplicates": 0,
       "remaining_in_batch": 0
+    },
+    "C-07": {
+      "name": "Eskayef Pharmaceuticals Ltd.",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -199,6 +207,31 @@
     "C-06|ors-ac saline|oral rehydration salts|ac-or-01",
     "C-06|cal-d-ac|calcium carbonate + vitamin d3|ac-cd-01",
     "C-06|albend-ac 400mg|albendazole|ac-ab-400",
-    "C-06|zinc-ac 20mg|zinc sulfate|ac-zn-20"
+    "C-06|zinc-ac 20mg|zinc sulfate|ac-zn-20",
+    "C-07|tofen-eq ketotifen 1mg (sk)|ketotifen|sk-kt-1",
+    "C-07|losectil 20mg (sk)|omeprazole|sk-lt-20",
+    "C-07|losectil 40mg (sk)|omeprazole|sk-lt-40",
+    "C-07|xinc-eq zinc 20mg (sk)|zinc sulfate|sk-zn-20",
+    "C-07|azithro-sk 500mg|azithromycin|sk-az-500",
+    "C-07|cefix-sk 200mg|cefixime|sk-cf-200",
+    "C-07|cipro-sk 500mg|ciprofloxacin|sk-cp-500",
+    "C-07|metro-sk 400mg|metronidazole|sk-mt-400",
+    "C-07|napa-eq paracetamol 500mg (sk)|paracetamol|sk-pr-500",
+    "C-07|fexo-sk 120mg|fexofenadine hydrochloride|sk-fx-120",
+    "C-07|monas-sk 10mg|montelukast|sk-mn-10",
+    "C-07|esomep-sk 20mg|esomeprazole|sk-es-20",
+    "C-07|pantop-sk 20mg|pantoprazole|sk-pt-20",
+    "C-07|amlo-sk 5mg|amlodipine|sk-am-5",
+    "C-07|losar-sk 50mg|losartan potassium|sk-ls-50",
+    "C-07|atorva-sk 10mg|atorvastatin|sk-at-10",
+    "C-07|ecosprin-sk 75mg|aspirin|sk-es-75",
+    "C-07|clopid-sk 75mg|clopidogrel|sk-cl-75",
+    "C-07|metformin-sk 500mg|metformin hydrochloride|sk-mf-500",
+    "C-07|domperi-sk 10mg|domperidone|sk-dm-10",
+    "C-07|ors-sk saline|oral rehydration salts|sk-or-01",
+    "C-07|cal-d-sk|calcium carbonate + vitamin d3|sk-cd-01",
+    "C-07|b-complex-sk|vitamin b complex|sk-bc-01",
+    "C-07|albend-sk 400mg|albendazole|sk-ab-400",
+    "C-07|amoxi-sk 500mg|amoxicillin|sk-ax-500"
   ]
 }
