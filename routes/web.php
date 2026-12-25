@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CustomerController;
+use App\Http\Controllers\PatientController;
+
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
@@ -43,5 +46,5 @@ Route::resource('sales', \App\Http\Controllers\SaleController::class);
 
 
 // Customers & Patients Module
-Route::resource("customers", CustomerController::class)->except(["create", "show", "edit"]);
-    Route::resource("patients", PatientController::class)->except(["create", "show", "edit"]);
+Route::resource("customers", \App\Http\Controllers\CustomerController::class)->except(["create", "show", "edit"]);
+    Route::resource("patients", \App\Http\Controllers\PatientController::class)->except(["create", "show", "edit"]);
