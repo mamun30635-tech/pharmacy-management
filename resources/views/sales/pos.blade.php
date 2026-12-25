@@ -131,7 +131,7 @@
 
 @push('scripts')
 <script>
-    let cart = [];
+    window.__posCart = window.__posCart || []; var cart = window.__posCart;
 
     // Live Medicine Search
     document.getElementById('medSearch').addEventListener('input', function() {
@@ -412,10 +412,10 @@ document.addEventListener("DOMContentLoaded", function () {
     medBox.className = "hidden absolute left-0 right-0 top-full mt-1 bg-white border border-gray-300 rounded shadow-xl max-h-64 overflow-y-auto z-50 text-black";
     medWrap.appendChild(medBox);
 
-    let cart = [];
+    window.__posCart = window.__posCart || []; var cart = window.__posCart;
     const tbody = document.querySelector("table tbody");
 
-    function renderCart() {
+    function renderCartLegacy() {
         if (!tbody) return;
         if (!cart.length) {
             tbody.innerHTML = "<tr><td colspan=\"4\" class=\"text-center py-6 text-gray-500\">কোনো ফলাফল পাওয়া যায়নি</td></tr>";
@@ -598,7 +598,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const paidInput = document.querySelector('input[name="paid_amount"], input[name="paid"], input[id*="paid"]');
     const form = tbody ? tbody.closest("form") : document.querySelector("form");
 
-    let cart = [];
+    window.__posCart = window.__posCart || []; var cart = window.__posCart;
     let selectedParty = { type: "", id: "", name: "", phone: "", prev_due: 0 };
 
     // Insert compact Previous Due & Memory lines inside the existing billing box (right above due/submit)
