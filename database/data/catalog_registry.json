@@ -31,6 +31,14 @@
       "added_in_last_step": 25,
       "skipped_duplicates": 0,
       "remaining_in_batch": 0
+    },
+    "C-05": {
+      "name": "Opsonin Pharma Ltd.",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -133,6 +141,31 @@
     "C-04|renova 20mg|atorvastatin|rn-rv-20",
     "C-04|clopidogrel 75mg (rn)|clopidogrel|rn-cl-75",
     "C-04|r-saline|oral rehydration salts|rn-rs-01",
-    "C-04|zimax 500mg|azithromycin|rn-zx-500"
+    "C-04|zimax 500mg|azithromycin|rn-zx-500",
+    "C-05|pyralgin 500mg|paracetamol|op-pr-500",
+    "C-05|pyralgin syrup 60ml|paracetamol|op-pr-syp",
+    "C-05|pronapen 500mg|naproxen|op-pn-500",
+    "C-05|pronapen plus|naproxen + esomeprazole|op-pnp-01",
+    "C-05|opton 20mg|omeprazole|op-op-20",
+    "C-05|opton 40mg|omeprazole|op-op-40",
+    "C-05|esoral-eq opzole 20mg|esomeprazole|op-oz-20",
+    "C-05|azithro-op 500mg|azithromycin|op-az-500",
+    "C-05|cipro-op 500mg|ciprofloxacin|op-cp-500",
+    "C-05|cefix-op 200mg|cefixime|op-cf-200",
+    "C-05|metro-op 400mg|metronidazole|op-mt-400",
+    "C-05|fexo-op 120mg|fexofenadine hydrochloride|op-fx-120",
+    "C-05|montel-op 10mg|montelukast|op-mn-10",
+    "C-05|cetirizine-op 10mg|cetirizine dihydrochloride|op-ct-10",
+    "C-05|amlo-op 5mg|amlodipine|op-am-5",
+    "C-05|losar-op 50mg|losartan potassium|op-ls-50",
+    "C-05|atorva-op 10mg|atorvastatin|op-at-10",
+    "C-05|ecosprin-op 75mg|aspirin|op-es-75",
+    "C-05|clopid-op 75mg|clopidogrel|op-cl-75",
+    "C-05|metformin-op 500mg|metformin hydrochloride|op-mf-500",
+    "C-05|domperi-op 10mg|domperidone|op-dm-10",
+    "C-05|ors-op saline|oral rehydration salts|op-or-01",
+    "C-05|cal-d-op|calcium carbonate + vitamin d3|op-cd-01",
+    "C-05|b-complex-op|vitamin b complex|op-bc-01",
+    "C-05|zinc-op 20mg|zinc sulfate|op-zn-20"
   ]
 }
