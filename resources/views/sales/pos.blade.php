@@ -490,4 +490,97 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+
+<script id="posPartySearchInit">
+document.addEventListener("DOMContentLoaded", function () {
+    const inputs = Array.from(document.querySelectorAll("input"));
+    const partyInput = inputs.find(el => {
+        const p = (el.placeholder || "").toLowerCase();
+        const n = (el.name || "").toLowerCase();
+        const id = (el.id || "").toLowerCase();
+        return p.includes("customer") || p.includes("patient") || p.includes("কাস্টমার") || p.includes("রোগী") || n.includes("customer") || n.includes("patient") || id.includes("customer") || id.includes("patient");
+    });
+
+    if (!partyInput) return;
+
+    const partyWrap = document.createElement("div");
+    partyWrap.className = "relative w-full";
+    partyInput.parentNode.insertBefore(partyWrap, partyInput);
+    partyWrap.appendChild(partyInput);
+
+    const partyBox = document.createElement("div");
+    partyBox.id = "posPartyDropdown";
+    partyBox.className = "hidden absolute left-0 right-0 top-full mt-1 bg-white border border-gray-300 rounded shadow-xl max-h-64 overflow-y-auto z-50 text-black";
+    partyWrap.appendChild(partyBox);
+
+    let typeInput = document.querySelector('input[name="party_type"], input[name="customer_type"]');
+    let idInput = document.querySelector('input[name="customer_id"], input[name="party_id"]');
+    let patientIdInput = document.querySelector('input[name="patient_id"]');
+
+    let timer = null;
+    function runPartySearch() {
+        const q = partyInput.value.trim();
+        if (!q) { partyBox.classList.add("hidden"); return; }
+        fetch("/pos/search-party?q=" + encodeURIComponent(q), { headers: { "X-Requested-With": "XMLHttpRequest" } })
+            .then(r => r.json())
+            .then(items => {
+                if (!Array.isArray(items) || !items.length) {
+                    partyBox.innerHTML = "<div class=\"px-3 py-2 text-sm text-gray-600\">কোনো কাস্টমার বা রোগী পাওয়া যায়নি / No customer or patient found</div>";
+                } else {
+                    partyBox.innerHTML = items.map(it => {
+                        const isPatient = it.type === "patient";
+                        const badge = isPatient ? "রোগী / Patient" : "কাস্টমার / Customer";
+                        const badgeCls = isPatient ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800";
+                        return `
+                            <button type="button" class="w-full text-left px-3 py-2.5 hover:bg-blue-50 border-b flex items-center justify-between text-sm pos-party-item"
+                                    data-id="${it.id}" data-type="${it.type}" data-name="${String(it.name || "").replace(/"/g, "&quot;")}" data-phone="${String(it.phone || "").replace(/"/g, "&quot;")}">
+                                <div>
+                                    <strong>${it.name}</strong>
+                                    <span class="text-xs text-gray-600 font-mono ml-1">${it.phone || ""}</span>
+                                </div>
+                                <span class="text-xs px-2 py-0.5 rounded font-semibold ${badgeCls}">${badge}</span>
+                            </button>
+                        `;
+                    }).join("");
+                }
+                partyBox.classList.remove("hidden");
+            })
+            .catch(() => {
+                partyBox.innerHTML = "<div class=\"px-3 py-2 text-sm text-red-600\">Search failed</div>";
+                partyBox.classList.remove("hidden");
+            });
+    }
+
+    partyInput.addEventListener("input", () => {
+        if (typeInput) typeInput.value = "";
+        if (idInput) idInput.value = "";
+        if (patientIdInput) patientIdInput.value = "";
+        clearTimeout(timer);
+        timer = setTimeout(runPartySearch, 180);
+    });
+    partyInput.addEventListener("focus", () => { if (partyInput.value.trim()) runPartySearch(); });
+
+    partyBox.addEventListener("click", function (e) {
+        const btn = e.target.closest(".pos-party-item");
+        if (!btn) return;
+        const name = btn.dataset.name || "";
+        const phone = btn.dataset.phone || "";
+        partyInput.value = phone ? `${name} (${phone})` : name;
+        if (typeInput) typeInput.value = btn.dataset.type || "";
+        if (btn.dataset.type === "patient") {
+            if (patientIdInput) patientIdInput.value = btn.dataset.id || "";
+            if (idInput) idInput.value = "";
+        } else {
+            if (idInput) idInput.value = btn.dataset.id || "";
+            if (patientIdInput) patientIdInput.value = "";
+        }
+        partyBox.classList.add("hidden");
+    });
+
+    document.addEventListener("click", function (e) {
+        if (!partyWrap.contains(e.target)) partyBox.classList.add("hidden");
+    });
+});
+</script>
+
 @endsection
