@@ -1,11 +1,18 @@
 @extends('layouts.app')
 
 @section('content')
+@php
+  $bannerRel = config('pharmacy.dashboard_banner', 'images/dashboard-banner.png');
+  $bannerUrl = \Illuminate\Support\Str::startsWith($bannerRel, ['http://', 'https://'])
+      ? $bannerRel
+      : asset(ltrim($bannerRel, '/'));
+@endphp
+
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-  <div class="rounded-3xl overflow-hidden border border-teal-200/70 bg-slate-50 shadow-sm">
+  <div class="rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
     <img
-      src="{{ asset('images/dashboard-hero.svg') }}"
-      alt="PharmaPro Dashboard"
+      src="{{ $bannerUrl }}"
+      alt="Pharmacy Dashboard Banner"
       class="w-full h-[62vh] min-h-[340px] object-cover object-center block"
     >
   </div>
