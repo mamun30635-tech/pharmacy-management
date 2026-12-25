@@ -8,12 +8,12 @@
       : asset(ltrim($bannerRel, '/'));
 @endphp
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
   <div class="rounded-3xl overflow-hidden border border-teal-200/80 bg-[#064e3b] shadow-sm">
     <img
       src="{{ $bannerUrl }}"
       alt="Pharmacy Dashboard Banner"
-      class="w-full h-[62vh] min-h-[340px] object-cover object-center block"
+      class="w-full h-[64vh] min-h-[340px] object-cover object-center block"
     >
   </div>
 </div>
