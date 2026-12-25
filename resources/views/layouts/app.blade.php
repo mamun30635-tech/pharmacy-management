@@ -101,6 +101,7 @@
                         <div class="text-gray-700 font-medium text-sm md:text-base border-l pl-4">
                             {{ auth()->user()->name ?? 'Admin User' }}
     <a href="{{ route('profile.edit') }}" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition">প্রোফাইল</a>
+    <a href="{{ route('settings.index') }}" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold border border-white/25 transition mr-1">সেটিংস</a>
     <form method="POST" action="{{ route('logout') }}" class="inline-block ml-2">
       @csrf
       <button type="submit" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-sm transition cursor-pointer">
