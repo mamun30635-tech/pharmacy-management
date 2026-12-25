@@ -232,7 +232,7 @@
                 <tr class="hover:bg-gray-50">
                     <td class="px-6 py-4 font-bold text-gray-800">${item.name}</td>
                     <td class="px-6 py-4 text-center">
-                        <input type="number" inputmode="numeric" min="1" value="${item.qty}" min="1" max="${item.stock}" onblur="updateQty(${item.id}, this.value)" class="w-20 text-center border rounded-lg py-1 font-bold">
+                        <input type="number" inputmode="numeric" min="1" max="${item.stock}" value="${item.qty}" data-item-id="${item.id}" class="pos-qty-input w-20 text-center border rounded-lg py-1 font-bold">
                     </td>
                     <td class="px-6 py-4 text-right font-semibold">৳${item.price.toFixed(2)}</td>
                     <td class="px-6 py-4 text-right font-bold text-blue-600">৳${total.toFixed(2)}</td>
@@ -425,7 +425,7 @@ document.addEventListener("DOMContentLoaded", function () {
             <tr class="border-b">
                 <td class="px-4 py-3 font-semibold">${item.name}</td>
                 <td class="px-4 py-3">
-                    <input type="number" min="1" value="${item.qty}" data-cart-idx="${idx}" class="pos-qty border rounded px-2 py-1 w-20 text-center">
+                    <input type="number" inputmode="numeric" min="1" max="${item.stock}" value="${item.qty}" data-item-id="${item.id}" class="pos-qty-input w-20 text-center border rounded-lg py-1 font-bold">
                 </td>
                 <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
                 <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
@@ -642,7 +642,7 @@ document.addEventListener("DOMContentLoaded", function () {
             tbody.innerHTML = cart.map((item, idx) => `
                 <tr class="border-b">
                     <td class="px-4 py-3 font-semibold">${item.name}</td>
-                    <td class="px-4 py-3"><input type="number" min="1" value="${item.qty}" data-sync-idx="${idx}" class="pos-sync-qty border rounded px-2 py-1 w-20 text-center"></td>
+                    <td class="px-4 py-3"><input type="number" inputmode="numeric" min="1" max="${item.stock}" value="${item.qty}" data-item-id="${item.id}" class="pos-qty-input w-20 text-center border rounded-lg py-1 font-bold"></td>
                     <td class="px-4 py-3 font-mono">${item.price.toFixed(2)}</td>
                     <td class="px-4 py-3 font-mono font-bold">${(item.price * item.qty).toFixed(2)}</td>
                 </tr>
@@ -758,3 +758,92 @@ document.addEventListener("DOMContentLoaded", function () {
 </script>
 
 @endsection
+
+
+<script id="posUnifiedFix">
+(function () {
+  function parseNum(v) {
+    const n = parseFloat(String(v || "").replace(/[^0-9.]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  }
+  function syncRow(tr) {
+    if (!tr) return 0;
+    const qtyInput = tr.querySelector('input[type="number"]');
+    if (!qtyInput) return 0;
+    const cells = Array.from(tr.children);
+    if (cells.length < 4) return 0;
+    const raw = qtyInput.value.trim();
+    const qty = raw === "" ? 0 : Math.max(0, parseNum(raw));
+    const price = parseNum(cells[2].textContent);
+    const lineTotal = qty * price;
+    cells[3].textContent = "৳" + lineTotal.toFixed(2);
+    return lineTotal;
+  }
+  function syncAllTotals() {
+    let subtotal = 0;
+    document.querySelectorAll("table tbody tr").forEach((tr) => {
+      subtotal += syncRow(tr);
+    });
+    const subEl = document.getElementById("subtotal");
+    if (subEl) subEl.innerText = "৳" + subtotal.toFixed(2);
+    const discEl = document.getElementById("discount-input");
+    const discount = discEl ? Math.min(subtotal, Math.max(0, parseNum(discEl.value))) : 0;
+    const vat = (subtotal - discount) * 0.05;
+    const grand = Math.max(0, (subtotal - discount) + vat);
+    const grandEl = document.getElementById("grand-total");
+    if (grandEl) grandEl.innerText = "৳" + grand.toFixed(2);
+    if (typeof window.updateTotals === "function") {
+      try { window.updateTotals(subtotal, vat, grand); } catch (e) {}
+    }
+  }
+  document.addEventListener("input", function (e) {
+    const el = e.target;
+    if (!el || !el.matches('input[type="number"]')) return;
+    const tr = el.closest("tr");
+    if (!tr) return;
+    if (Array.isArray(window.__posCart)) {
+      const id = el.dataset.itemId;
+      const idx = el.dataset.cartIdx !== undefined ? parseInt(el.dataset.cartIdx, 10) : -1;
+      const item = (idx >= 0 && window.__posCart[idx]) ? window.__posCart[idx] : window.__posCart.find(x => String(x.id) === String(id));
+      if (item) item.qty = el.value.trim() === "" ? 0 : Math.max(0, parseNum(el.value));
+    }
+    syncAllTotals();
+  }, true);
+  document.addEventListener("focusout", function (e) {
+    const el = e.target;
+    if (!el || !el.matches('input[type="number"]')) return;
+    if (el.value.trim() === "" || parseNum(el.value) < 1) {
+      el.value = "1";
+      const tr = el.closest("tr");
+      if (tr && Array.isArray(window.__posCart)) {
+        const id = el.dataset.itemId;
+        const idx = el.dataset.cartIdx !== undefined ? parseInt(el.dataset.cartIdx, 10) : -1;
+        const item = (idx >= 0 && window.__posCart[idx]) ? window.__posCart[idx] : window.__posCart.find(x => String(x.id) === String(id));
+        if (item) item.qty = 1;
+      }
+    }
+    syncAllTotals();
+  }, true);
+  document.addEventListener("submit", function (e) {
+    const form = e.target;
+    if (!form || form.id === "quickCustomerForm") return;
+    const rows = Array.from(document.querySelectorAll("table tbody tr")).filter(tr => tr.querySelector('input[type="number"]'));
+    if (rows.length > 0 && (!Array.isArray(window.__posCart) || window.__posCart.length === 0)) {
+      window.__posCart = rows.map((tr, i) => {
+        const qtyInput = tr.querySelector('input[type="number"]');
+        const cells = tr.children;
+        return {
+          id: qtyInput.dataset.itemId || (i + 1),
+          name: (cells[0]?.textContent || "").trim(),
+          qty: Math.max(1, parseNum(qtyInput.value) || 1),
+          price: parseNum(cells[2]?.textContent || "0")
+        };
+      });
+    }
+    syncAllTotals();
+  }, true);
+  const obs = new MutationObserver(() => syncAllTotals());
+  obs.observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", syncAllTotals);
+})();
+</script>
