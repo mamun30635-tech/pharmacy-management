@@ -7,6 +7,14 @@
       "added_in_last_step": 25,
       "skipped_duplicates": 0,
       "remaining_in_batch": 0
+    },
+    "C-02": {
+      "name": "Beximco Pharmaceuticals Ltd.",
+      "range": "001-025",
+      "batch_target": 25,
+      "added_in_last_step": 25,
+      "skipped_duplicates": 0,
+      "remaining_in_batch": 0
     }
   },
   "seen_keys": [
@@ -34,6 +42,31 @@
     "C-01|calbo-d|calcium carbonate + vitamin d3|sq-cd-tab",
     "C-01|orsaline-n|oral rehydration salts|sq-or-n",
     "C-01|zithrin 500mg|azithromycin|sq-zt-500",
-    "C-01|xinc 20mg|zinc sulfate|sq-zn-20"
+    "C-01|xinc 20mg|zinc sulfate|sq-zn-20",
+    "C-02|napa-equivalent reset 500mg|paracetamol|bx-rs-500",
+    "C-02|neoceptin 20mg|omeprazole|bx-nc-20",
+    "C-02|tofen 1mg|ketotifen|bx-tf-1",
+    "C-02|azithro-bx 500mg|azithromycin|bx-az-500",
+    "C-02|cefix-bx 200mg|cefixime|bx-cf-200",
+    "C-02|flagyl-bx 400mg|metronidazole|bx-fg-400",
+    "C-02|amdocal 5mg|amlodipine|bx-ad-5",
+    "C-02|losartan-bx 50mg|losartan potassium|bx-ls-50",
+    "C-02|atorvastatin-bx 10mg|atorvastatin|bx-at-10",
+    "C-02|ecosprin-bx 75mg|aspirin|bx-es-75",
+    "C-02|clopidogrel-bx 75mg|clopidogrel|bx-cl-75",
+    "C-02|metformin-bx 500mg|metformin hydrochloride|bx-mf-500",
+    "C-02|fexofenadine-bx 120mg|fexofenadine hydrochloride|bx-fx-120",
+    "C-02|montelukast-bx 10mg|montelukast|bx-mn-10",
+    "C-02|pantoprazole-bx 20mg|pantoprazole|bx-pt-20",
+    "C-02|esomeprazole-bx 20mg|esomeprazole|bx-es-20",
+    "C-02|ciprofloxacin-bx 500mg|ciprofloxacin|bx-cp-500",
+    "C-02|amoxicillin-bx 500mg|amoxicillin|bx-ax-500",
+    "C-02|diclofenac-bx 50mg|diclofenac sodium|bx-df-50",
+    "C-02|domperidone-bx 10mg|domperidone|bx-dm-10",
+    "C-02|ors-bx saline|oral rehydration salts|bx-or-01",
+    "C-02|b-complex-bx|vitamin b complex|bx-bc-01",
+    "C-02|calcium-d-bx|calcium carbonate + vitamin d3|bx-cd-01",
+    "C-02|albendazole-bx 400mg|albendazole|bx-ab-400",
+    "C-02|zinc-bx 20mg|zinc sulfate|bx-zn-20"
   ]
 }
