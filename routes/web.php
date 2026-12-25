@@ -43,7 +43,5 @@ Route::resource('sales', \App\Http\Controllers\SaleController::class);
 
 
 // Customers & Patients Module
-Route::middleware(["auth"])->group(function () {
-    Route::resource("customers", CustomerController::class)->except(["create", "show", "edit"]);
+Route::resource("customers", CustomerController::class)->except(["create", "show", "edit"]);
     Route::resource("patients", PatientController::class)->except(["create", "show", "edit"]);
-});
