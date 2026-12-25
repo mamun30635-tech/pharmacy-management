@@ -2,50 +2,56 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Customer;
 use Illuminate\Http\Request;
+use App\Models\Customer;
 
 class CustomerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $customers = Customer::latest()->paginate(15);
-        return view('customers.index', compact('customers'));
+        $query = Customer::query();
+        if ($request->filled("search")) {
+            $s = $request->search;
+            $query->where(function ($q) use ($s) {
+                $q->where("name", "like", "%$s%")
+                  ->orWhere("phone", "like", "%$s%")
+                  ->orWhere("email", "like", "%$s%");
+            });
+        }
+        $customers = $query->latest()->paginate(20)->withQueryString();
+        return view("customers.index", compact("customers"));
     }
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'type' => 'required|in:customer,patient',
-            'age' => 'nullable|integer',
-            'gender' => 'nullable|string',
-            'address' => 'nullable|string',
-            'medical_notes' => 'nullable|string',
+        $data = $request->validate([
+            "name" => "required|string|max:255",
+            "phone" => "nullable|string|max:50",
+            "email" => "nullable|email|max:255",
+            "address" => "nullable|string|max:500",
+            "opening_due" => "nullable|numeric|min:0",
         ]);
-
-        $customer = Customer::create($validated);
-
-        if ($request->ajax()) {
-            return response()->json([
-                'success' => true,
-                'customer' => $customer,
-                'message' => 'Customer added successfully!'
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'Customer added successfully!');
+        $data["opening_due"] = $data["opening_due"] ?? 0;
+        Customer::create($data);
+        return back()->with("success", "কাস্টমার সফলভাবে যুক্ত হয়েছে / Customer added successfully.");
     }
 
-    public function search(Request $request)
+    public function update(Request $request, Customer $customer)
     {
-        $term = $request->input('term');
-        $customers = Customer::where('name', 'like', "%{$term}%")
-            ->orWhere('phone', 'like', "%{$term}%")
-            ->limit(10)
-            ->get();
+        $data = $request->validate([
+            "name" => "required|string|max:255",
+            "phone" => "nullable|string|max:50",
+            "email" => "nullable|email|max:255",
+            "address" => "nullable|string|max:500",
+            "opening_due" => "nullable|numeric|min:0",
+        ]);
+        $customer->update($data);
+        return back()->with("success", "কাস্টমার তথ্য আপডেট হয়েছে / Customer updated successfully.");
+    }
 
-        return response()->json($customers);
+    public function destroy(Customer $customer)
+    {
+        $customer->delete();
+        return back()->with("success", "কাস্টমার মুছে ফেলা হয়েছে / Customer deleted successfully.");
     }
 }
