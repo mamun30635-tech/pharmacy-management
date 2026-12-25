@@ -232,7 +232,7 @@
                 <tr class="hover:bg-gray-50">
                     <td class="px-6 py-4 font-bold text-gray-800">${item.name}</td>
                     <td class="px-6 py-4 text-center">
-                        <input type="number" value="${item.qty}" min="1" max="${item.stock}" onchange="updateQty(${item.id}, this.value)" class="w-20 text-center border rounded-lg py-1 font-bold">
+                        <input type="number" inputmode="numeric" min="1" value="${item.qty}" min="1" max="${item.stock}" onblur="updateQty(${item.id}, this.value)" class="w-20 text-center border rounded-lg py-1 font-bold">
                     </td>
                     <td class="px-6 py-4 text-right font-semibold">৳${item.price.toFixed(2)}</td>
                     <td class="px-6 py-4 text-right font-bold text-blue-600">৳${total.toFixed(2)}</td>
@@ -352,7 +352,7 @@
         let grandTotal = parseFloat(document.getElementById('grand-total').innerText.replace('৳', '')) || 0;
 
         if (paid < grandTotal) {
-            if (!confirm('Paid amount is less than total. Proceed with due?')) return;
+            /* due allowed directly */
         }
 
         let customer_id = document.getElementById('selected_customer_id').value;
@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
     window.__posCart = window.__posCart || []; var cart = window.__posCart;
     const tbody = document.querySelector("table tbody");
 
-    function renderCartLegacy() {
+    function renderCartLegacy() { if (typeof window.__origRenderCart === 'function') return window.__origRenderCart();
         if (!tbody) return;
         if (!cart.length) {
             tbody.innerHTML = "<tr><td colspan=\"4\" class=\"text-center py-6 text-gray-500\">কোনো ফলাফল পাওয়া যায়নি</td></tr>";
