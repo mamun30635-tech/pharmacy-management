@@ -100,6 +100,7 @@
                         <!-- User Menu -->
                         <div class="text-gray-700 font-medium text-sm md:text-base border-l pl-4">
                             {{ auth()->user()->name ?? 'Admin User' }}
+    <a href="{{ route('profile.edit') }}" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold mr-1">প্রোফাইল</a>
     <form method="POST" action="{{ route('logout') }}" class="inline-block ml-2">
       @csrf
       <button type="submit" class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">

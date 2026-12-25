@@ -11,7 +11,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect('/medicines');
+            return redirect('/dashboard');
         }
         return response()->view('auth.login');
     }
@@ -45,7 +45,7 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
-        return redirect()->intended('/medicines');
+        return redirect('/dashboard');
     }
 
     public function logout(Request $request)

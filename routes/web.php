@@ -1,4 +1,6 @@
 <?php
+
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\PatientController;
@@ -14,6 +16,8 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Protected App Routes (Login required)
 Route::middleware(['auth'])->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     // Language Switch Route
     Route::get('/lang/{locale}', function ($locale) {
