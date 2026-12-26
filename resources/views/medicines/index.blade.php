@@ -298,9 +298,9 @@
 
   function inferCompany(name, generic) {
     const t = (name + ' ' + generic).toLowerCase();
-    if (/(in)|pantonix|osartil|rorel|azithrocin|amodis|cefim|fast |monocast|fexofast|esoral|omidon|riconia/.test(t)) return 'Incepta Pharmaceuticals Ltd. (C-03)';
-    if (/-bx|neoceptin|tofen|amdocal/.test(t)) return 'Beximco Pharmaceuticals Ltd. (C-02)';
-    if (/napa|seclo|filmet|ciprocin|tycil|cefurox|alatrol|comet|zithrin|becosice|calbo-d|orsaline-n/.test(t)) return 'Square Pharmaceuticals Ltd. (C-01)';
+    if (/(in)|pantonix|osartil|rorel|azithrocin|amodis|cefim|fast |monocast|fexofast|esoral|omidon|riconia/.test(t)) return 'Incepta Pharmaceuticals Ltd. (C-Final)';
+    if (/-bx|neoceptin|tofen|amdocal/.test(t)) return 'Beximco Pharmaceuticals Ltd. (C-Final)';
+    if (/napa|seclo|filmet|ciprocin|tycil|cefurox|alatrol|comet|zithrin|becosice|calbo-d|orsaline-n/.test(t)) return 'Square Pharmaceuticals Ltd. (C-Final)';
     return 'বাংলাদেশ ফার্মাসিউটিক্যাল ক্যাটালগ';
   }
 
@@ -352,7 +352,7 @@
       sigText.textContent = diff > 0 ? 'নতুন আপডেট: +' + diff + ' মেডিসিন বেড়েছে' : 'ক্যাটালগ আপডেট সক্রিয়';
     }
     if (sigMeta) {
-      sigMeta.textContent = 'সর্বশেষ ব্যাচ সংকেত: C-11 (Catalog Sync) | ডুপ্লিকেট সুরক্ষিত';
+      sigMeta.textContent = 'সর্বশেষ ব্যাচ সংকেত: C-Final (Complete Catalog) | ডুপ্লিকেট সুরক্ষিত';
     }
     if (sigCount) {
       sigCount.textContent = 'মোট: ' + totalShown;
