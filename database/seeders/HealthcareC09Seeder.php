@@ -56,7 +56,7 @@ class HealthcareC09Seeder extends Seeder
             if ($hasCompany) $payload['company'] = $item['company'];
             if ($hasForm) $payload['form'] = $item['form'];
             if ($hasStock) $payload['stock'] = $item['stock'];
-            if ($hasAlert) $payload['alert_qty'] = $item['alert'];
+            if ($hasAlert) $payload['alert_qty'] = $item['alert_qty'] ?? $item['alert'] ?? 10;
             if ($hasUpdated) $payload['updated_at'] = now();
 
             if ($hasCode) {
