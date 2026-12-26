@@ -93,23 +93,6 @@ Route::middleware(['auth'])->group(function () {
     })->name("pos.search_party");
     
     Route::get("/pos/search-medicine", function (\Illuminate\Http\Request $request) {
-        $q = trim($request->get("q", ""));
-        if ($q === "") return response()->json([]);
-        $meds = \App\Models\Medicine::where(function ($sub) use ($q) {
-                $sub->where("name", "like", "%$q%")
-                    ->orWhere("name_bn", "like", "%$q%")
-                    ->orWhere("name_en", "like", "%$q%")
-                    ->orWhere("generic_name", "like", "%$q%")
-                    ->orWhere("batch_no", "like", "%$q%");
-            })
-            ->limit(15)
-            ->get()
-            ->map(fn($m) => [
-                "id" => $m->id,
-                "name" => $m->name,
-                "price" => (float) $m->sale_price,
-                "stock" => (int) $m->stock_qty,
-            ]);
-        return response()->json($meds);
-    })->name("pos.search_medicine");
+    return app(\App\Http\Controllers\SaleController::class)->searchMedicines($request);
+})->name("pos.search_medicine");
 });

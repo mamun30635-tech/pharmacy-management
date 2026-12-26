@@ -23,20 +23,25 @@ class SaleController extends Controller
         return view('sales.pos', compact('medicines'));
     }
 
-    public function searchMedicines(Request $request)
+    public function searchMedicines(\Illuminate\Http\Request $request)
     {
-        $term = $request->input('term');
-        $medicines = Medicine::where('status', true)
-            ->where(function($query) use ($term) {
-                $query->where('name', 'like', "%{$term}%")
-                      ->orWhere('generic_name', 'like', "%{$term}%")
-                      ->orWhere('code', 'like', "%{$term}%");
-            })
-            ->where('stock_qty', '>', 0)
-            ->limit(10)
-            ->get(['id', 'name', 'strength', 'generic_name', 'sale_price', 'stock_qty', 'code']);
+        $term = trim((string) ($request->get('term') ?? $request->get('q') ?? $request->get('search') ?? ''));
+        $query = \App\Models\Medicine::query();
 
-        return response()->json($medicines);
+        if ($term !== '') {
+            $like = '%' . $term . '%';
+            $query->where(function ($q) use ($like) {
+                $q->where('name', 'like', $like);
+                foreach (['code', 'company', 'manufacturer', 'generic_name', 'sku', 'barcode'] as $col) {
+                    if (\Illuminate\Support\Facades\Schema::hasColumn('medicines', $col)) {
+                        $q->orWhere($col, 'like', $like);
+                    }
+                }
+            });
+        }
+
+        $rows = $query->orderBy('name')->limit(30)->get();
+        return response()->json($rows);
     }
 
     public function store(Request $request)
